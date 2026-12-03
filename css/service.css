@@ -1,0 +1,433 @@
+/* ==========================================================================
+   CROX — Service Detail page (Mechanical Design)
+   Desktop reference: 1440px, inside the shared 4px ink frame:
+     Tabs 64 | Panel 560 (icon 502.7 / desc 925.3) | Scope head 56 |
+     Scope 360 (4×355 cards) | Facts 200 | Work head 56 | Work 752 (2 cards)
+     | CTA 360
+   Breakpoints mirror the original: 1200 desktop, 810 tablet, 809 phone.
+   The list-head strip and the two project cards come from work.css.
+   No fit-text on this page — the 60/72 title is a fixed size per breakpoint,
+   measured with generous slack, so no engine-specific gate is needed.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- page frame -- */
+.service-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+  background: var(--ink);
+  letter-spacing: normal;
+}
+
+/* Lock the page behind the CSS-only mobile menu. */
+body.page-service:has(.nav-toggle:checked) {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------- type ------ */
+/* 18/28 lead, the same preset every intro column on the site uses. */
+.service-lead {
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+/* 14/18 Geist body copy with the measured 0.14px tracking. */
+.service-copy {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.14px;
+}
+
+/* --------------------------------------------------------------- tabs ----- */
+/* Four equal links; the active one floods orange, the others take the page
+   background so the 4px ink frame draws the separators. */
+.service-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.service-tab {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+  padding: 0 24px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.35s var(--ease);
+}
+
+.service-tab--active {
+  background: var(--orange);
+}
+
+/* Inactive tabs warm up to orange on hover, matching the site's hover
+   language without stealing focus from the active discipline. */
+.service-tab:not(.service-tab--active):hover {
+  background: var(--white);
+}
+
+/* --------------------------------------------------------------- panel ---- */
+/* Split 502.7 / 925.3 at 1440px; the 560px frame is a fixed height on the
+   original — the title sits at the top, the columns hang from the bottom,
+   and the air between is the design. */
+.service-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 502.7fr) minmax(0, 925.3fr);
+  gap: 4px;
+  min-height: 560px;
+}
+
+/* Icon cell: number at the top, the oversized icon pinned to the bottom-left
+   with the measured 25px inset (the original scrolls/scales its glyph; the
+   static build pins the settled size per breakpoint). */
+.service-panel__icon {
+  position: relative;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.service-panel__num {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.service-panel__glyph {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  width: 230px;
+  height: 230px;
+}
+
+/* Description cell: 60/72 title at the top, the two columns pinned to the
+   bottom by space-between, exactly as measured. */
+.service-panel__desc {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.service-panel__title {
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 72px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* Lead left, two-paragraph description right, 40px apart — 402.7px each. */
+.service-panel__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.service-panel__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------- scope ---- */
+/* Four white cards, 360px tall: number top-left, 24/28 title at the bottom. */
+.service-scope {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.service-scope__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--white);
+}
+
+.service-scope__num {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.service-scope__card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- facts ---- */
+/* 396 / 396 / 632 split: two label-value cells and the hatch tile. */
+.service-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 396fr) minmax(0, 396fr) minmax(0, 632fr);
+  gap: 4px;
+}
+
+.service-fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* label top, value bottom */
+  min-height: 200px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.service-fact__label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.service-fact__value {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* The site's -60° diagonal hatch, at the 17px period measured on this page. */
+.service-facts__pattern {
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    -60deg,
+    transparent 0px,
+    #969696 0.75px,
+    #969696 1.75px,
+    transparent 2.5px,
+    transparent 17px
+  );
+}
+
+/* --------------------------------------------------------------- work ----- */
+/* The strip reuses .work-list-head from work.css; the two cards reuse
+   .work-card entirely — this section only frames them. */
+.service-work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* --------------------------------------------------------------- CTA ------ */
+/* 360px ORANGE band (unlike the Services page's white one — measured on the
+   original at every width): ink copy bottom-left, dark button bottom-right;
+   stacks below 810px with a 40px gap. */
+.service-cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.service-cta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.service-cta__copy h2 {
+  max-width: 640px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.service-cta__copy .service-copy {
+  max-width: 440px;
+}
+
+.service-cta .btn {
+  gap: 8px;
+  letter-spacing: normal;
+  flex: none;
+}
+
+/* --------------------------------------------------------- animations ---- */
+/* Entrance only: the panel rises first, everything below uses .reveal. */
+.service-tabs {
+  animation: service-fade-up 0.8s var(--ease) both;
+}
+
+.service-panel {
+  animation: service-fade-up 0.9s var(--ease) 0.12s both;
+}
+
+@keyframes service-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------- responsive - */
+
+/* 810–1199px: panel stacks into icon (280px) + description (362px) — the
+   stacked pair keeps the original's 646px frame; the title steps down to
+   48/52; scope cards become 320px; facts cells re-proportion. */
+@media (max-width: 1199px) {
+  .service-panel {
+    grid-template-columns: 1fr;
+    min-height: 646px;
+  }
+
+  /* Icon cell becomes a 280px band with the glyph at the measured 38px
+     inset; the description cell follows with the 48/52 title. */
+  .service-panel__icon {
+    min-height: 280px;
+  }
+
+  .service-panel__glyph {
+    bottom: 38px;
+    left: 38px;
+    width: 175px;
+    height: 175px;
+  }
+
+  .service-panel__title {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .service-scope__card {
+    min-height: 320px;
+  }
+
+  .service-cta__copy h2 {
+    font-size: 38px;
+    line-height: 38px;
+  }
+}
+
+/* 809px and below: phone. Tabs stack vertically, the panel becomes a 240px
+   icon band plus a 436px description frame, the scope cards and fact cells
+   stack, the project cards go single-column (work.css handles the card
+   internals) and the CTA stacks its copy above the button. */
+@media (max-width: 809px) {
+  .service-tabs {
+    flex-direction: column;
+  }
+
+  .service-panel {
+    min-height: 680px;
+  }
+
+  .service-panel__desc {
+    min-height: 436px;
+  }
+
+  .service-panel__icon {
+    min-height: 240px;
+  }
+
+  .service-panel__glyph {
+    bottom: 23px;
+    left: 23px;
+    width: 155px;
+    height: 155px;
+  }
+
+  .service-panel__title {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .service-panel__cols {
+    grid-template-columns: 1fr;
+  }
+
+  .service-scope {
+    grid-template-columns: 1fr;
+  }
+
+  .service-scope__card {
+    min-height: 240px;
+  }
+
+  .service-facts {
+    grid-template-columns: 1fr;
+  }
+
+  /* The hatch tile shrinks to a 160px strip, as measured at 768/390. */
+  .service-facts__pattern {
+    min-height: 160px;
+  }
+
+  .service-work {
+    grid-template-columns: 1fr;
+  }
+
+  .service-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    min-height: 0;
+  }
+
+  .service-cta__copy h2 {
+    font-size: 32px;
+    line-height: 32px;
+  }
+}
+
+/* Very narrow phones wrap the 34/38 title to two lines, so the original
+   gives the description cell a taller 602px frame — mirror that here. */
+@media (max-width: 460px) {
+  .service-panel {
+    min-height: 846px;
+  }
+
+  .service-panel__desc {
+    min-height: 602px;
+  }
+}
+
+/* Reduced motion: base.css collapses the shared reveals; disable the two
+   entrance keyframes so the finished state paints immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .service-tabs,
+  .service-panel {
+    animation: none;
+  }
+}

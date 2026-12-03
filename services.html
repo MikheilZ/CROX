@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — CROX</title>
+  <meta name="description" content="Mechanics, electronics, firmware and controls are designed in the same room, so nothing gets handed off blind. Pick one discipline or all four.">
+  <meta name="theme-color" content="#e3e7eb">
+  <link rel="preload" href="assets/fonts/KwK0fH9Qx1gAi2nY6HV637MnF0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/soAoqUg4XLlllNDBOZtgbSkDFLM.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Geist-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Tailwind v4 browser build + the site's shared theme; tw-shared.css
+       carries the fonts, scroll reveals and Safari fit-text gates. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      /* Breakpoints mirror the original: base = phone, md: = 810px tablet,
+         lg: = 1200px desktop. */
+      /* The site's only three media queries: 500 / 720 / 1080.
+         base = phone (500-719), md: = tablet (720-1079), lg: = desktop
+         (>= 1080). Widths below 500 are unsupported — the body locks
+         at 500px and scrolls horizontally instead of reflowing. */
+      --breakpoint-sm: 500px;
+      --breakpoint-md: 720px;
+      --breakpoint-lg: 1080px;
+
+      /* The measured palette. */
+      --color-ink: #1a1b1c;
+      --color-brand: #ff5f14;
+      --color-paper: #e3e7eb;
+      --color-muted: #6d7175;
+      --color-hair: rgba(26, 27, 28, 0.22);
+      --color-hair-soft: rgba(26, 27, 28, 0.12);
+      --color-hair-light: rgba(227, 231, 235, 0.24);
+
+      --font-display: "Apfel Grotezk", "Helvetica Neue", Arial, sans-serif;
+      --font-body: Geist, "Helvetica Neue", Arial, sans-serif;
+
+      /* The site's easing curves. */
+      --ease-crox: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-crox-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      /* Shared motion vocabulary, picked with animate-* utilities. */
+      --animate-reveal-up: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --animate-title-in: title-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --animate-rise: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --animate-row-in: row-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --animate-card-in: card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      --animate-marquee: marquee 42s linear infinite;
+      --animate-track-fill: track-fill 1s linear both;
+      --animate-reveal-cover: reveal-cover 1s linear both;
+
+      @keyframes reveal-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes title-in { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes row-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes card-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes marquee { to { transform: translateX(-50%); } }
+      @keyframes track-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes reveal-cover { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+    }
+  </style>
+  <link rel="stylesheet" href="css/tw-shared.css">
+</head>
+<body id="top" class="page-services min-w-[500px] bg-ink pt-14 font-body text-sm font-light leading-[18px] tracking-[0.01em] text-ink antialiased">
+
+  <a class="skip-link fixed left-2 top-2 z-[999] -translate-y-[200%] bg-brand px-[18px] py-3 font-display text-sm uppercase text-ink opacity-0 pointer-events-none transition duration-300 ease-crox focus:translate-y-0 focus:opacity-100 focus:pointer-events-auto" href="#main">Skip to content</a>
+
+  <input class="nav-toggle peer absolute h-px w-px opacity-0 pointer-events-none" type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+
+  <!-- ======================================================================
+       SHARED HEADER — Services is the current page in both navigations.
+       ====================================================================== -->
+  <header class="site-header fixed inset-x-0 top-0 min-w-[500px] z-[120] flex h-14 border-[3px] border-ink bg-paper md:h-16 md:border-4">
+    <a class="brand group flex min-w-0 flex-1 items-center px-4 font-display text-2xl font-medium leading-none tracking-[-0.01em] md:px-6 md:text-[28px] lg:border-r-2 lg:border-ink" href="index.html" aria-label="CROX — home"><span class="inline-block transition-transform duration-300 ease-crox group-hover:translate-x-1">CROX</span></a>
+
+    <nav class="site-nav hidden items-stretch lg:flex" aria-label="Primary">
+      <a class="relative flex items-center border-l-2 border-ink px-6 font-display text-sm uppercase leading-none tracking-[0.01em] transition-colors duration-300 ease-crox after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:ease-crox hover:bg-ink hover:text-paper hover:after:scale-x-100 aria-[current=page]:bg-ink aria-[current=page]:text-paper aria-[current=page]:after:scale-x-100" href="work.html">Work</a>
+      <a class="relative flex items-center border-l-2 border-ink px-6 font-display text-sm uppercase leading-none tracking-[0.01em] transition-colors duration-300 ease-crox after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:ease-crox hover:bg-ink hover:text-paper hover:after:scale-x-100 aria-[current=page]:bg-ink aria-[current=page]:text-paper aria-[current=page]:after:scale-x-100" href="about.html">About</a>
+      <a class="relative flex items-center border-l-2 border-ink px-6 font-display text-sm uppercase leading-none tracking-[0.01em] transition-colors duration-300 ease-crox after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:ease-crox hover:bg-ink hover:text-paper hover:after:scale-x-100 aria-[current=page]:bg-ink aria-[current=page]:text-paper aria-[current=page]:after:scale-x-100" href="services.html" aria-current="page">Services</a>
+      <a class="relative flex items-center border-l-2 border-ink px-6 font-display text-sm uppercase leading-none tracking-[0.01em] transition-colors duration-300 ease-crox after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:ease-crox hover:bg-ink hover:text-paper hover:after:scale-x-100 aria-[current=page]:bg-ink aria-[current=page]:text-paper aria-[current=page]:after:scale-x-100" href="process.html">Process</a>
+      <a class="relative flex items-center border-l-2 border-ink px-6 font-display text-sm uppercase leading-none tracking-[0.01em] transition-colors duration-300 ease-crox after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:ease-crox hover:bg-ink hover:text-paper hover:after:scale-x-100 aria-[current=page]:bg-ink aria-[current=page]:text-paper aria-[current=page]:after:scale-x-100" href="journal.html">Journal</a>
+    </nav>
+
+    <a class="header-cta group hidden w-[156px] flex-none items-center justify-between gap-4 border-l-2 border-ink bg-brand px-6 font-display text-sm uppercase leading-none transition-colors duration-300 ease-crox hover:bg-ink hover:text-paper lg:flex" href="contact.html">
+      <span>Get in touch</span>
+      <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+    </a>
+
+    <label class="menu-btn relative grid w-14 cursor-pointer place-items-center border-l-2 border-ink md:w-16 lg:hidden" for="nav-toggle" aria-label="Toggle navigation menu">
+      <span class="absolute h-[1.5px] w-5 bg-ink transition-transform duration-[400ms] ease-crox -translate-y-1"></span>
+      <span class="absolute h-[1.5px] w-5 bg-ink transition-transform duration-[400ms] ease-crox translate-y-1"></span>
+    </label>
+  </header>
+
+  <div class="mobile-panel fixed bottom-0 left-0 right-0 top-14 min-w-[500px] z-[110] flex flex-col overflow-y-auto bg-ink p-6 pb-7 pt-8 text-paper opacity-0 invisible transition duration-[400ms] ease-crox -translate-y-3 peer-checked:visible peer-checked:translate-y-0 peer-checked:opacity-100 md:top-16">
+    <nav class="mobile-panel__nav flex flex-col" aria-label="Mobile">
+      <a class="flex items-baseline justify-between border-b border-hair-light py-3.5 font-display text-[clamp(32px,7vw,48px)] font-medium uppercase leading-none tracking-[-0.01em] transition-[color,padding-left] duration-300 ease-crox hover:pl-2 hover:text-brand aria-[current=page]:text-brand" href="work.html">Work <span class="font-body text-xs font-light tracking-[0.06em] text-brand">01</span></a>
+      <a class="flex items-baseline justify-between border-b border-hair-light py-3.5 font-display text-[clamp(32px,7vw,48px)] font-medium uppercase leading-none tracking-[-0.01em] transition-[color,padding-left] duration-300 ease-crox hover:pl-2 hover:text-brand aria-[current=page]:text-brand" href="about.html">About <span class="font-body text-xs font-light tracking-[0.06em] text-brand">02</span></a>
+      <a class="flex items-baseline justify-between border-b border-hair-light py-3.5 font-display text-[clamp(32px,7vw,48px)] font-medium uppercase leading-none tracking-[-0.01em] transition-[color,padding-left] duration-300 ease-crox hover:pl-2 hover:text-brand aria-[current=page]:text-brand" href="services.html" aria-current="page">Services <span class="font-body text-xs font-light tracking-[0.06em] text-brand">03</span></a>
+      <a class="flex items-baseline justify-between border-b border-hair-light py-3.5 font-display text-[clamp(32px,7vw,48px)] font-medium uppercase leading-none tracking-[-0.01em] transition-[color,padding-left] duration-300 ease-crox hover:pl-2 hover:text-brand aria-[current=page]:text-brand" href="process.html">Process <span class="font-body text-xs font-light tracking-[0.06em] text-brand">04</span></a>
+      <a class="flex items-baseline justify-between border-b border-hair-light py-3.5 font-display text-[clamp(32px,7vw,48px)] font-medium uppercase leading-none tracking-[-0.01em] transition-[color,padding-left] duration-300 ease-crox hover:pl-2 hover:text-brand aria-[current=page]:text-brand" href="journal.html">Journal <span class="font-body text-xs font-light tracking-[0.06em] text-brand">05</span></a>
+      <a class="flex items-baseline justify-between border-b border-hair-light py-3.5 font-display text-[clamp(32px,7vw,48px)] font-medium uppercase leading-none tracking-[-0.01em] transition-[color,padding-left] duration-300 ease-crox hover:pl-2 hover:text-brand aria-[current=page]:text-brand" href="careers.html">Careers <span class="font-body text-xs font-light tracking-[0.06em] text-brand">06</span></a>
+    </nav>
+    <div class="mobile-panel__foot mt-auto flex flex-wrap items-end justify-between gap-6 pt-10">
+      <div>
+        <div class="mb-1.5 font-display text-sm uppercase leading-4 tracking-[0.005em] text-brand">Get in touch</div>
+        <a class="border-b border-hair-light" href="mailto:hello@crox.studio">hello@crox.studio</a>
+      </div>
+      <div>
+        <div class="mb-1.5 font-display text-sm uppercase leading-4 tracking-[0.005em] text-brand">Studio</div>
+        <a class="border-b border-hair-light" href="contact.html">Munich, Germany</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="services-main flex flex-col gap-1 bg-ink px-1 tracking-normal">
+
+    <!-- ================================================================ HERO
+         Split 641.7 / 786.3 at 1440px. The intro panel is a query container
+         (@container) so the fit-text "SERVICES" scales with one cqw value;
+         the lead group pins to the bottom. The grid of four service cards
+         stretches the other side. -->
+    <header class="services-hero grid grid-cols-1 gap-1 lg:grid-cols-[minmax(0,641.7fr)_minmax(0,786.3fr)]">
+      <div class="services-hero__intro @container flex flex-col justify-between gap-20 overflow-clip bg-paper p-10 max-md:px-5">
+        <h1 class="services-hero__title animate-rise font-display font-medium uppercase leading-none whitespace-nowrap text-[22.5cqw]">Services</h1>
+
+        <div class="services-hero__lead-group animate-fade-up flex flex-col gap-10 [animation-delay:0.18s]">
+          <p class="services-hero__lead max-w-[600px] font-body text-lg font-light leading-7">Mechanics, electronics, firmware and controls are designed in the same room, so nothing gets handed off blind. Pick one discipline or all four.</p>
+
+          <!-- Shared button primitive; this page's variant fills with WHITE
+               (measured), the label stays ink. -->
+          <a class="services-hero__btn group relative inline-flex h-14 items-center justify-between gap-2 self-start overflow-hidden px-6 font-display text-sm uppercase leading-none whitespace-nowrap transition-colors duration-300 ease-crox bg-brand text-ink before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-white before:transition-transform before:duration-[400ms] before:ease-crox hover:before:scale-y-100 hover:text-ink" href="contact.html">
+            <span>Start a project</span>
+            <span class="arrow font-body transition-transform duration-[400ms] ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2x2 service cards; each is one link wrapping the tile, exactly
+           as on the original. Hover floods the whole tile orange. -->
+      <div class="services-grid animate-fade-up grid grid-cols-1 gap-1 [animation-delay:0.3s] md:grid-cols-2">
+        <a class="services-card group reveal flex min-h-[360px] flex-col justify-between bg-paper p-10 text-ink transition-colors duration-[400ms] ease-crox hover:bg-brand max-md:min-h-[320px]" href="service.html">
+          <div class="services-card__top flex items-start justify-between">
+            <span class="services-card__num font-display text-sm leading-4 uppercase">01</span>
+            <img class="h-20 w-20 flex-none" src="assets/icons/service-mechanical.svg" alt="" width="80" height="80">
+          </div>
+          <div class="services-card__summary flex flex-col gap-5">
+            <h3 class="font-display text-[26px] font-medium uppercase leading-8">Mechanical design</h3>
+            <p class="services-copy h-9 overflow-hidden text-sm font-light leading-[18px] tracking-[0.14px]">Structures, mechanisms and enclosures engineered to the tolerance the part actually needs.</p>
+          </div>
+          <div class="services-card__foot flex items-center justify-between gap-2 pt-5 font-display uppercase">
+            <span>View service</span>
+            <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="services-card group reveal flex min-h-[360px] flex-col justify-between bg-paper p-10 text-ink transition-colors duration-[400ms] ease-crox hover:bg-brand max-md:min-h-[320px]" href="service.html">
+          <div class="services-card__top flex items-start justify-between">
+            <span class="services-card__num font-display text-sm leading-4 uppercase">02</span>
+            <img class="h-20 w-20 flex-none" src="assets/icons/service-robotics.svg" alt="" width="80" height="80">
+          </div>
+          <div class="services-card__summary flex flex-col gap-5">
+            <h3 class="font-display text-[26px] font-medium uppercase leading-8">Robotics &amp; controls</h3>
+            <p class="services-copy h-9 overflow-hidden text-sm font-light leading-[18px] tracking-[0.14px]">Kinematics, drives and control loops tuned together, so motion is fast, stable and safe.</p>
+          </div>
+          <div class="services-card__foot flex items-center justify-between gap-2 pt-5 font-display uppercase">
+            <span>View service</span>
+            <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="services-card group reveal flex min-h-[360px] flex-col justify-between bg-paper p-10 text-ink transition-colors duration-[400ms] ease-crox hover:bg-brand max-md:min-h-[320px]" href="service.html">
+          <div class="services-card__top flex items-start justify-between">
+            <span class="services-card__num font-display text-sm leading-4 uppercase">03</span>
+            <img class="h-20 w-20 flex-none" src="assets/icons/service-electronics.svg" alt="" width="80" height="80">
+          </div>
+          <div class="services-card__summary flex flex-col gap-5">
+            <h3 class="font-display text-[26px] font-medium uppercase leading-8">Electronics &amp; firmware</h3>
+            <p class="services-copy h-9 overflow-hidden text-sm font-light leading-[18px] tracking-[0.14px]">Boards, sensors and embedded software designed as one system, from schematic to field updates.</p>
+          </div>
+          <div class="services-card__foot flex items-center justify-between gap-2 pt-5 font-display uppercase">
+            <span>View service</span>
+            <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="services-card group reveal flex min-h-[360px] flex-col justify-between bg-paper p-10 text-ink transition-colors duration-[400ms] ease-crox hover:bg-brand max-md:min-h-[320px]" href="service.html">
+          <div class="services-card__top flex items-start justify-between">
+            <span class="services-card__num font-display text-sm leading-4 uppercase">04</span>
+            <img class="h-20 w-20 flex-none" src="assets/icons/service-prototyping.svg" alt="" width="80" height="80">
+          </div>
+          <div class="services-card__summary flex flex-col gap-5">
+            <h3 class="font-display text-[26px] font-medium uppercase leading-8">Prototyping &amp; test</h3>
+            <p class="services-copy h-9 overflow-hidden text-sm font-light leading-[18px] tracking-[0.14px]">Rapid builds and validation that prove hardware before it ever reaches your line.</p>
+          </div>
+          <div class="services-card__foot flex items-center justify-between gap-2 pt-5 font-display uppercase">
+            <span>View service</span>
+            <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ======================================================== ENGAGEMENT
+         Mirrored split: models (2x2, dark cell + orange grid tile) first in
+         the markup, intro with lead + "HOW WE ENGAGE" second. -->
+    <section class="services-engage grid grid-cols-1 gap-1 lg:grid-cols-[minmax(0,786.3fr)_minmax(0,641.7fr)]" aria-label="How we engage">
+      <div class="services-models grid grid-cols-1 gap-1 md:grid-cols-2">
+        <article class="services-model reveal flex min-h-[400px] flex-col justify-between bg-paper p-10 text-ink lg:min-h-[440px]">
+          <span class="services-model__duration self-end font-display text-sm leading-4 uppercase">2 to 4 weeks</span>
+          <div class="flex flex-col gap-5">
+            <h3 class="font-display text-[26px] font-medium uppercase leading-8">Feasibility sprint</h3>
+            <p class="services-copy text-sm font-light leading-[18px] tracking-[0.14px]">Answer the hard question first: can it be built, what will it cost, and where will it fail. You leave with an architecture and a plan, not a slide deck.</p>
+          </div>
+        </article>
+
+        <article class="services-model services-model--dark reveal flex min-h-[400px] flex-col justify-between bg-ink p-10 text-paper lg:min-h-[440px]">
+          <span class="services-model__duration self-end font-display text-sm leading-4 uppercase text-[rgba(227,231,235,0.6)]">4 to 12 months</span>
+          <div class="flex flex-col gap-5">
+            <h3 class="font-display text-[26px] font-medium uppercase leading-8">Full product development</h3>
+            <p class="services-copy text-sm font-light leading-[18px] tracking-[0.14px]">From requirements to a validated production design. Mechanics, electronics, firmware and controls run as one team, with your engineers in every review.</p>
+          </div>
+        </article>
+
+        <!-- Decorative orange tile with a white 41px grid, pure CSS. -->
+        <div class="services-model__art bg-brand [background-image:repeating-linear-gradient(0deg,transparent_0px,#fff_0.75px,#fff_1.75px,transparent_2.5px,transparent_41px),repeating-linear-gradient(90deg,transparent_0px,#fff_0.75px,#fff_1.75px,transparent_2.5px,transparent_41px)] [background-position:0_32.8px,32.8px_0] max-md:h-60" aria-hidden="true"></div>
+
+        <article class="services-model reveal flex min-h-[400px] flex-col justify-between bg-paper p-10 text-ink lg:min-h-[440px]">
+          <span class="services-model__duration self-end font-display text-sm leading-4 uppercase">Ongoing</span>
+          <div class="flex flex-col gap-5">
+            <h3 class="font-display text-[26px] font-medium uppercase leading-8">Embedded engineering</h3>
+            <p class="services-copy text-sm font-light leading-[18px] tracking-[0.14px]">Our engineers join your programme for as long as you need them, working in your tools and your cadence, with our lab and suppliers behind them.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="services-engage__intro reveal flex flex-col gap-10 bg-paper p-10 max-md:px-5">
+        <p class="services-lead max-w-[600px] font-body text-lg font-light leading-7">Three ways to work with us, from a two-week answer on feasibility to engineers embedded in your programme.</p>
+        <h2 class="services-h2 font-display font-medium uppercase leading-none text-[32px] md:text-[38px] lg:text-[48px]">How we engage</h2>
+      </div>
+    </section>
+
+    <!-- =============================================================== CTA -->
+    <section class="services-cta reveal flex min-h-[360px] items-end justify-between gap-10 bg-white p-10 text-ink max-md:flex-col max-md:items-start max-md:min-h-0" aria-label="Not sure which discipline you need">
+      <div class="services-cta__copy flex flex-col gap-5">
+        <h2 class="max-w-[640px] font-display font-medium uppercase leading-none text-[32px] md:text-[38px] lg:text-[48px]">Not sure which discipline you need?</h2>
+        <p class="services-copy max-w-[440px] text-sm font-light leading-[18px] tracking-[0.14px]">Most projects need more than one. Tell us what the machine has to do and we’ll put the right team around it.</p>
+      </div>
+
+      <a class="services-cta__btn group relative inline-flex h-14 items-center justify-between gap-2 overflow-hidden px-6 font-display text-sm uppercase leading-none whitespace-nowrap transition-colors duration-300 ease-crox bg-ink text-paper before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-brand before:transition-transform before:duration-[400ms] before:ease-crox hover:before:scale-y-100 hover:text-ink" href="contact.html">
+        <span>Start a project</span>
+        <span class="arrow font-body transition-transform duration-[400ms] ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- ==================================================================== -->
+  <footer class="site-footer relative border-x-[3px] border-b-[3px] border-ink bg-ink text-paper md:border-x-4 md:border-b-4">
+    <div class="footer-top grid min-h-[400px] grid-cols-1 gap-1 md:grid-cols-2 lg:grid-cols-[minmax(0,600fr)_minmax(0,372fr)_minmax(0,452fr)]">
+      <div class="footer-cta border-hair-light p-6 pb-10 pt-8 max-md:border-b md:p-8 lg:p-10">
+        <h2 class="max-w-[520px] font-display text-[36px] font-medium uppercase leading-none tracking-[-0.015em] md:text-[48px]">Let’s build hardware that doesn’t fail.</h2>
+        <p class="copy mt-5 max-w-[420px] text-sm font-light leading-[18px] tracking-[0.012em]">Tell us what the machine has to do. We’ll tell you how we’d build it, test it, and get it onto your line.</p>
+        <a class="btn group relative mt-9 inline-flex h-14 items-center justify-between gap-[18px] overflow-hidden px-6 font-display text-sm uppercase leading-none whitespace-nowrap transition-colors duration-300 ease-crox before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-ink before:transition-transform before:duration-[400ms] before:ease-crox bg-brand text-ink hover:before:scale-y-100 hover:text-paper lg:mt-12" href="contact.html">
+          <span>Get in touch</span>
+          <span class="arrow font-body transition-transform duration-[400ms] ease-crox group-hover:translate-x-1" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <nav class="footer-links flex flex-col justify-start" aria-label="Footer">
+        <a class="relative flex h-[52px] items-center overflow-hidden border-b border-hair-light px-5 font-display text-sm uppercase tracking-[0.01em] transition-colors duration-300 ease-crox before:absolute before:right-5 before:-translate-x-2 before:translate-y-2 before:font-body before:text-base before:text-brand before:opacity-0 before:transition before:duration-300 before:ease-crox before:content-['↗'] hover:bg-paper hover:text-ink hover:before:translate-x-0 hover:before:translate-y-0 hover:before:opacity-100 md:h-[63px] md:px-6 first:border-t" href="work.html">Work</a>
+        <a class="relative flex h-[52px] items-center overflow-hidden border-b border-hair-light px-5 font-display text-sm uppercase tracking-[0.01em] transition-colors duration-300 ease-crox before:absolute before:right-5 before:-translate-x-2 before:translate-y-2 before:font-body before:text-base before:text-brand before:opacity-0 before:transition before:duration-300 before:ease-crox before:content-['↗'] hover:bg-paper hover:text-ink hover:before:translate-x-0 hover:before:translate-y-0 hover:before:opacity-100 md:h-[63px] md:px-6" href="about.html">About</a>
+        <a class="relative flex h-[52px] items-center overflow-hidden border-b border-hair-light px-5 font-display text-sm uppercase tracking-[0.01em] transition-colors duration-300 ease-crox before:absolute before:right-5 before:-translate-x-2 before:translate-y-2 before:font-body before:text-base before:text-brand before:opacity-0 before:transition before:duration-300 before:ease-crox before:content-['↗'] hover:bg-paper hover:text-ink hover:before:translate-x-0 hover:before:translate-y-0 hover:before:opacity-100 md:h-[63px] md:px-6" href="services.html">Services</a>
+        <a class="relative flex h-[52px] items-center overflow-hidden border-b border-hair-light px-5 font-display text-sm uppercase tracking-[0.01em] transition-colors duration-300 ease-crox before:absolute before:right-5 before:-translate-x-2 before:translate-y-2 before:font-body before:text-base before:text-brand before:opacity-0 before:transition before:duration-300 before:ease-crox before:content-['↗'] hover:bg-paper hover:text-ink hover:before:translate-x-0 hover:before:translate-y-0 hover:before:opacity-100 md:h-[63px] md:px-6" href="process.html">Process</a>
+        <a class="relative flex h-[52px] items-center overflow-hidden border-b border-hair-light px-5 font-display text-sm uppercase tracking-[0.01em] transition-colors duration-300 ease-crox before:absolute before:right-5 before:-translate-x-2 before:translate-y-2 before:font-body before:text-base before:text-brand before:opacity-0 before:transition before:duration-300 before:ease-crox before:content-['↗'] hover:bg-paper hover:text-ink hover:before:translate-x-0 hover:before:translate-y-0 hover:before:opacity-100 md:h-[63px] md:px-6" href="journal.html">Journal</a>
+        <a class="relative flex h-[52px] items-center overflow-hidden border-b border-hair-light px-5 font-display text-sm uppercase tracking-[0.01em] transition-colors duration-300 ease-crox before:absolute before:right-5 before:-translate-x-2 before:translate-y-2 before:font-body before:text-base before:text-brand before:opacity-0 before:transition before:duration-300 before:ease-crox before:content-['↗'] hover:bg-paper hover:text-ink hover:before:translate-x-0 hover:before:translate-y-0 hover:before:opacity-100 md:h-[63px] md:px-6" href="careers.html">Careers</a>
+      </nav>
+
+      <div class="footer-contact grid grid-cols-1 gap-7 border-t border-hair-light p-6 md:col-span-2 md:grid-cols-3 md:gap-6 md:border-t md:p-8 lg:col-span-1 lg:block lg:border-t-0 lg:p-10">
+        <div class="footer-contact__row lg:mt-[94px] lg:first:mt-0">
+          <div class="label mb-2 font-display text-sm uppercase leading-4 tracking-[0.005em] text-[rgba(227,231,235,0.5)]">Email</div>
+          <a class="footer-contact__email inline-block border-b border-transparent font-display text-[20px] uppercase leading-6 transition-[color,border-color] duration-300 hover:border-brand hover:text-brand md:text-[18px]" href="mailto:hello@crox.studio">hello@crox.studio</a>
+        </div>
+        <div class="footer-contact__row lg:mt-[94px] lg:first:mt-0">
+          <div class="label mb-2 font-display text-sm uppercase leading-4 tracking-[0.005em] text-[rgba(227,231,235,0.5)]">Studio</div>
+          <p class="footer-contact__value text-[18px] font-light leading-6 tracking-[0.005em]">Werkstraße 12, 80331 Munich, Germany</p>
+        </div>
+        <div class="footer-contact__row lg:mt-[94px] lg:first:mt-0">
+          <div class="label mb-2 font-display text-sm uppercase leading-4 tracking-[0.005em] text-[rgba(227,231,235,0.5)]">Hours</div>
+          <p class="footer-contact__value text-[18px] font-light leading-6 tracking-[0.005em]">Mon–Fri, 9:00–18:00 CET</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wordmark flex h-[clamp(180px,38vw,340px)] items-center overflow-hidden p-6 md:h-[clamp(280px,42vw,500px)] md:p-10 lg:h-[608px]" aria-hidden="true"><span class="block -translate-x-[0.015em] font-display text-[37.6vw] font-medium uppercase leading-[0.82] tracking-[-0.055em] whitespace-nowrap md:text-[37.4vw] lg:text-[36.6vw]">CROX</span></div>
+
+    <div class="footer-bottom flex min-h-16 flex-col items-start gap-3.5 border-t border-hair-light p-5 pb-6 font-display text-xs uppercase leading-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-10 md:text-sm">
+      <span>© 2026 CROX. All rights reserved.</span>
+      <span>Crafted by Konrad Makowski</span>
+      <div class="footer-legal flex flex-wrap gap-4 md:gap-10">
+        <a class="border-b border-transparent transition-colors duration-300 hover:border-brand hover:text-brand" href="legal-privacy.html">Privacy policy</a>
+        <a class="border-b border-transparent transition-colors duration-300 hover:border-brand hover:text-brand" href="legal-imprint.html">Imprint</a>
+        <a class="border-b border-transparent transition-colors duration-300 hover:border-brand hover:text-brand" href="legal-terms.html">Terms of service</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

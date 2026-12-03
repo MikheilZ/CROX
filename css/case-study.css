@@ -1,0 +1,496 @@
+/* ==========================================================================
+   CROX — Six-Axis Inspection Gantry case study
+   Desktop reference width: 1440px. The page is built inside the same 4px
+   ink frame as Work, and its vertical rhythm is:
+     Header 324 | Cover 716 | Facts 122 | Results 240 | Copy 1976 |
+     Gallery 476 | CTA 360 | More strip 56 | More projects 752
+   Breakpoints follow the original: 1200 desktop, 810 tablet, 809 phone.
+   The shared project-card styles live in work.css and are reused at the end.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- page frame -- */
+/* Ink background + 4px gaps create the black hairlines between sections. */
+.case-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+  background: var(--ink);
+  /* The shared body sets 0.01em tracking; the original case study uses
+     normal tracking everywhere except the fact values, so reset it here. */
+  letter-spacing: normal;
+}
+
+/* --------------------------------------------------------------- hero ----- */
+/* The hero is a two-part stack: a compact meta row, then the title + lede.
+   The 80px gap between them is what gives the original its airy header. */
+.case-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+/* "INDUSTRIAL AUTOMATION / 2026" — one line, 20px apart. */
+.case-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+/* Title and summary stay together as one visual group. */
+.case-hero__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 60/72 on desktop; scales to 48/52 and 34/38 at the tablet/phone breakpoints.
+   max-width keeps very long project names from spanning the full 1352px. */
+.case-hero__title {
+  max-width: 960px;
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 72px;
+  text-transform: uppercase;
+}
+
+/* 18/28 lede, capped at 600px so it breaks over two lines like the original. */
+.case-hero__intro {
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+}
+
+/* --------------------------------------------------------------- cover ---- */
+/* A 2:1 crop on desktop. The image keeps object-fit: cover, so the machine
+   stays centred while the section height changes across breakpoints. */
+.case-cover {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.case-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: case-cover-in 1.4s var(--ease) both;
+}
+
+/* --------------------------------------------------------------- facts ---- */
+/* Four equal columns divided by 4px of ink. Each cell is a small label/value
+   pair; the grid stretches every cell to the tallest one automatically. */
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+
+.case-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.case-fact dt {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.case-fact dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.01em; /* the one place the original adds tracking */
+}
+
+/* ------------------------------------------------------------- results ---- */
+/* Three dark metric cards. justify-content: center recreates the original's
+   vertical centring: 48px number + 40px gap + 16px label inside 160px. */
+.case-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.case-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  min-height: 240px;
+  padding: 40px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.case-metric__value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  white-space: nowrap;
+}
+
+/* 60% opacity on the light text, matching the original's muted labels. */
+.case-metric__label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: rgba(227, 231, 235, 0.6);
+}
+
+/* ----------------------------------------------------------- editorial ---- */
+/* White reading surface. The copy is a fixed 600px measure, centred inside the
+   section, which is why the left edge sits at x=420 on a 1440px viewport. */
+.case-body {
+  padding: 80px 40px;
+  background: var(--white);
+}
+
+.case-copy {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Section headings: 40px above, 24px below. The first heading sits flush with
+   the section's 80px padding, so its top margin is removed. */
+.case-copy h2 {
+  margin: 40px 0 24px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  text-transform: uppercase;
+}
+
+.case-copy h2:first-child {
+  margin-top: 0;
+}
+
+/* Sub-headings use the same rhythm but a smaller display size. */
+.case-copy h3 {
+  margin: 40px 0 24px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 40px;
+  text-transform: uppercase;
+}
+
+/* Body copy is deliberately light (300) with a generous 28px leading. */
+.case-copy p {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+}
+
+/* Paragraph-to-paragraph air; headings already carry their own margins. */
+.case-copy p + p {
+  margin-top: 24px;
+}
+
+/* ------------------------------------------------------------- gallery ---- */
+/* Two 714×476 crops on desktop, one column from 809px down. */
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.case-gallery figure {
+  position: relative;
+  aspect-ratio: 714 / 476;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.case-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease), filter 0.6s var(--ease);
+}
+
+/* Same orange hover rule used by the project cards on Home and Work. */
+.case-gallery figure::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease);
+}
+
+.case-gallery figure:hover img {
+  transform: scale(1.035);
+  filter: contrast(1.03);
+}
+
+.case-gallery figure:hover::after {
+  transform: scaleX(1);
+}
+
+/* ----------------------------------------------------------------- CTA ---- */
+/* Full-bleed orange panel. The copy and button are bottom-aligned on desktop,
+   reproducing the large empty top half of the original 360px strip. */
+.case-cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--orange);
+}
+
+.case-cta__copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.case-cta__title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  text-transform: uppercase;
+}
+
+.case-cta__intro {
+  max-width: 440px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+}
+
+/* Dark button that fills with the page background on hover. The pseudo-element
+   slides up from below instead of changing width, so the layout never shifts. */
+.case-cta__btn {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 56px;
+  padding: 0 24px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.case-cta__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease);
+}
+
+.case-cta__btn .arrow {
+  font-family: var(--font-body);
+  transition: transform 0.35s var(--ease);
+}
+
+.case-cta__btn:hover {
+  color: var(--ink);
+}
+
+.case-cta__btn:hover::before {
+  transform: translateY(0);
+}
+
+.case-cta__btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ------------------------------------------------------------- animations -- */
+/* The cover settles from a gentle zoom, like the Framer reveal on the original. */
+@keyframes case-cover-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Metrics lift into place when they enter the viewport. */
+@keyframes case-metric-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gallery frames wipe open from the top edge. */
+@keyframes case-gallery-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Scroll-driven animations: supported browsers get the reveal for free;
+   everyone else sees the finished layout with no motion. */
+@supports (animation-timeline: view()) {
+  .case-metric__value {
+    animation: case-metric-in both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+
+  .case-gallery figure {
+    animation: case-gallery-in both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+}
+
+/* ------------------------------------------------------------- responsive -- */
+
+/* 810–1199px: tablet type scale, wider cover crop, but four facts and three
+   metrics still fit side by side. */
+@media (max-width: 1199px) {
+  .case-hero__title {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  /* 1.6:1 with a 720px cap: 635px at 1024, 720px at 1199. */
+  .case-cover {
+    aspect-ratio: 1.6 / 1;
+    max-height: 720px;
+  }
+
+  .case-copy h2 {
+    font-size: 38px;
+    line-height: 38px;
+  }
+
+  .case-copy h3 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .case-cta__title {
+    font-size: 38px;
+    line-height: 38px;
+  }
+}
+
+/* 809px and below: phone layout. Facts and metrics stack, the editorial column
+   uses the full inner width, and the CTA becomes a vertical flow. */
+@media (max-width: 809px) {
+  .case-hero {
+    gap: 64px;
+    padding: 40px 20px;
+  }
+
+  .case-hero__title {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  /* 1.4:1 matches the original's phone cover crop. */
+  .case-cover {
+    aspect-ratio: 1.4 / 1;
+    max-height: none;
+  }
+
+  .case-facts,
+  .case-results,
+  .case-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  /* Each stacked metric is 200px tall; the desktop 240px leaves too much air. */
+  .case-metric {
+    min-height: 200px;
+  }
+
+  .case-body {
+    padding: 40px 20px;
+  }
+
+  .case-copy h2 {
+    font-size: 32px;
+    line-height: 32px;
+  }
+
+  .case-copy h3 {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  /* The CTA loses the bottom alignment: copy first, button 40px below it. */
+  .case-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 40px;
+    min-height: 0;
+  }
+
+  .case-cta__title {
+    font-size: 32px;
+    line-height: 32px;
+  }
+}
+
+/* Reduced motion: base.css shortens durations, but a scroll-driven animation
+   would still hold its start state (hidden metrics, clipped gallery) until it
+   is scrolled into view. Remove those animations so all content is simply
+   visible from the start. */
+@media (prefers-reduced-motion: reduce) {
+  .case-cover img,
+  .case-metric__value,
+  .case-gallery figure {
+    animation: none;
+  }
+}

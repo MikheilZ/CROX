@@ -1,0 +1,29 @@
+1. Home: done.
+2. Work: done.
+3. Case Study (Six-Axis Gantry): done.
+4. Case Study (Humanoid Torso): done.
+5. Case Study (Twelve-Cell Line): done.
+6. Case Study (Motor Controller): done.
+7. Services: done.
+8. Service Detail: done.
+9. Process: done.
+10. About: done.
+11. Journal (blog index): done.
+12. Article (Designing for the Tolerance): done.
+13. Article (Inference at the Edge): done.
+14. Article (Breaking Things on Purpose): done.
+15. Article (One Team, Four Disciplines): done.
+16. Careers: done.
+17. Job Details (Senior Mechanical Engineer): done.
+18. Job Details (Controls Engineer): done.
+19. Job Details (Embedded Firmware Engineer): done.
+20. Job Details (Test & Validation Technician): done.
+21. Contact: done.
+22. 404: done.
+23. Legal (Privacy Policy): done.
+24. Legal (Imprint): done.
+25. Legal (Terms of Service): done.
+
+25/25 pages complete — the original site's full sitemap, one page per URL.
+The only structural deviation (documented in DDD.md): the original's four
+separate service-detail pages are covered by the radio-tab service.html.

@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   CROX — Process page
+   Desktop reference: 1440px, inside the shared 4px ink frame:
+     Hero 846.1 (grid-lined cover) | Facts 564 (4×2 checkerboard) |
+     Story 3008 (three phases in an ink-framed light panel) |
+     Gates 884 (intro + 2×2) | Deliverables 784 (intro + 4 rows) |
+     FAQ 460 (intro + 4 CSS accordions) | CTA 360
+   Breakpoints mirror the original: 1200 desktop, 810 tablet, 809 phone.
+   Everything below is CSS-only: marquee, scroll progress, image reveals
+   and the FAQ accordions all run on keyframes, scroll() and :checked.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- page frame -- */
+.process-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+  background: var(--ink);
+  letter-spacing: normal;
+}
+
+/* Lock the page behind the CSS-only mobile menu. */
+body.page-process:has(.nav-toggle:checked) {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------- type ------ */
+.process-h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-lead {
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+.process-copy {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.14px;
+}
+
+/* --------------------------------------------------------------- hero ----- */
+/* Cover panel with vertical hairlines every 199px — the original's repeating
+   gradient, measured. The lines sit behind the content on the page bg. */
+.process-hero {
+  position: relative;
+  background: var(--bg);
+}
+
+.process-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    rgba(26, 27, 28, 0.12) 0.75px,
+    rgba(26, 27, 28, 0.12) 1.75px,
+    transparent 2.5px,
+    transparent 199px
+  );
+}
+
+.process-hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px 40px 40px;
+}
+
+/* Manual-style meta row: label left, edition right. */
+.process-hero__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-hero__intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.process-hero__btn {
+  gap: 8px;
+  letter-spacing: normal;
+  align-self: flex-end;
+}
+
+/* Fit-text title: Framer measures 318.1px at a 1352px content width, i.e.
+   "PROCESS" advances 4.25em — 23.1cqw fills ~98% of the panel so no
+   engine rounding can push the last glyph out, at any width. */
+.process-hero__title {
+  font-family: var(--font-display);
+  font-size: 23.1cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Safari/WebKit gate, same calibration as every other fit-text title: on
+   this Mac, Safari falls back to Helvetica where "PROCESS" advances
+   ~12% wider than Apfel; 20.5cqw fits that state, measured locally. Every
+   other browser keeps the 23.1cqw webfont value above. */
+@supports (hanging-punctuation: none) {
+  .process-hero__title {
+    font-size: 20.5cqw;
+  }
+}
+
+/* The query container the cqw value resolves against. */
+.process-hero__content {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+/* Scroll progress: a 1px hairline with a 4px orange bar. The bar's scaleX
+   is driven by document scroll through a scroll() timeline — no JS. */
+.process-track {
+  position: relative;
+  height: 12px;
+}
+
+.process-track__line {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--ink);
+}
+
+.process-track__fill {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--orange);
+  transform-origin: 0 50%;
+  animation: track-fill 1s linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes track-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* The three phases at a glance: numbered head plus label/value rows. */
+.process-hero__phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.process-phase__head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.process-phase__head span {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-phase__head h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-phase dl {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.process-phase dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* Scrolling index strip: two copies of the sentence, translated as one. */
+.process-hero__marquee {
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.process-hero__marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.process-hero__marquee-track span {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------- facts ---- */
+/* 4×2 checkerboard: the measured order is orange / pattern / light / dark
+   over white / dark / light / orange. Same cell anatomy as the About stats. */
+.process-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.process-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.process-stat__value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+}
+
+.process-stat__label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-stat--orange { background: var(--orange); color: var(--ink); }
+.process-stat--white  { background: var(--white); }
+.process-stat--dark    { background: var(--ink); color: var(--bg); }
+
+/* Hatch tile: the site's -60° lines at the 39px period measured here. */
+.process-stat--pattern {
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    -60deg,
+    transparent 0px,
+    #969696 0.75px,
+    #969696 1.75px,
+    transparent 2.5px,
+    transparent 39px
+  );
+}
+
+/* --------------------------------------------------------------- story ---- */
+/* The 3008px panel: 4px ink padding around a light 3000px canvas with 80px
+   side padding, exactly as framed on the original. */
+.process-story {
+  padding: 4px;
+  background: var(--ink);
+}
+
+.process-story__inner {
+  min-height: 3000px;
+  padding: 0 80px;
+  background: var(--bg);
+}
+
+/* Each phase claims a 1000px trigger zone and places its parts at the
+   measured offsets — photo, ticker, heading, copy and chips — so the
+   canvas lands on the original's 3000px exactly. */
+.process-step {
+  position: relative;
+  height: 1000px;
+}
+
+/* Phase 3 runs on an orange slab covering its whole zone minus a 100px
+   rim — measured 1264x800, from the photo's top edge to 40px below the
+   pills. The ::before paints behind every positioned child. */
+.process-step--3::before {
+  content: "";
+  position: absolute;
+  inset: 100px 0;
+  background: var(--orange);
+}
+
+/* Phase 1: full-width photo high in the zone, ticker riding on it, the
+   heading/copy pair and the chips below. All offsets measured settled. */
+.process-step--1 .process-step__media {
+  position: absolute;
+  top: 432.6px;
+  left: 40px;
+  width: 1184px;
+  height: 566.6px;
+}
+
+.process-step--1 .process-step__chips {
+  position: absolute;
+  top: 1120.9px;
+  left: 640px;
+  color: var(--ink);
+}
+
+.process-step--1 .process-step__text {
+  position: absolute;
+  top: 1052.9px;
+  left: 144px;
+}
+
+/* Phase 2: small photo at the top of its zone, keyword ticker, heading and
+   copy below, chips under the copy (wrapping to a second row, as measured). */
+.process-step--2 .process-step__media {
+  position: absolute;
+  top: 386.9px;
+  left: 40px;
+  width: 552px;
+  height: 274px;
+}
+
+.process-step--2 .process-step__ticker {
+  position: absolute;
+  top: 680.9px;
+  left: 40px;
+  right: 40px;
+}
+
+.process-step--2 .process-step__text {
+  position: absolute;
+  top: 716.9px;
+  left: 40px;
+}
+
+.process-step--2 .process-step__chips {
+  position: absolute;
+  top: 852.9px;
+  left: 60px;
+  /* 380px clears CAD + SCHEMATIC + MOTION (269px) but not INTEGRATION
+     (412px), reproducing the original's measured two-row wrap. */
+  max-width: 380px;
+  gap: 60px;
+}
+
+/* Phase 3: tall photo on the left, ticker, heading, copy and chips to its
+   right near the bottom of the zone. */
+.process-step--3 .process-step__media {
+  position: absolute;
+  top: 103.7px;
+  left: 40px;
+  width: 582px;
+  height: 720px;
+}
+
+.process-step--3 .process-step__ticker {
+  position: absolute;
+  top: 623.7px;
+  left: 642px;
+  right: 40px;
+}
+
+.process-step--3 .process-step__text {
+  position: absolute;
+  top: 659.9px;
+  left: 642px;
+}
+
+.process-step--3 .process-step__chips {
+  position: absolute;
+  top: 795.9px;
+  left: 642px;
+  gap: 20px;
+}
+
+/* Phase 3's vocabulary renders as white pills on the orange slab, not as
+   plain text like phases 1 and 2. Measured: 40px tall, 20px side padding. */
+.process-step--3 .process-step__chips span {
+  padding: 12px 20px;
+  background: var(--white);
+}
+
+/* Photos: phase 1 runs nearly full width, phases 2 and 3 keep their own
+   measured crops. The light overlay slides away as the photo enters view —
+   the original's scroll-linked reveal, rebuilt on a view() timeline. */
+.process-step__media {
+  position: absolute;
+  overflow: hidden;
+  margin: 0;
+}
+
+.process-step__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* the engineer board (1024x756) is cropped to 552x274 */
+}
+
+/* Reveal curtain: starts covering the photo, slides up out of view. */
+.process-step__reveal {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  animation: reveal-up-cover linear both;
+  animation-timeline: view();
+  animation-range: entry 10% entry 55%;
+}
+
+@keyframes reveal-up-cover {
+  from { transform: translateY(0); }
+  to { transform: translateY(-101%); }
+}
+
+/* Keyword tickers: the phase vocabulary scrolling over the photo (light
+   text) or beside it (ink variant, on the light canvas). The strip clips;
+   an inner track carries the duplicated sentence for a seamless loop. */
+.process-step__ticker {
+  position: relative;
+  overflow: hidden;
+}
+
+.process-step--1 .process-step__ticker {
+  position: absolute;
+  right: 0;
+  bottom: 110px;
+  left: 0;
+}
+
+.process-step__ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.process-step__ticker-track span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bg);
+}
+
+.process-step__ticker--ink .process-step__ticker-track span { color: var(--ink); }
+
+/* Keyword chips: small uppercase labels in the phase's vocabulary. */
+.process-step__chips {
+  display: flex;
+  flex-wrap: wrap; /* the max-widths below set where each vocabulary wraps */
+  gap: 20px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+
+/* Phase heading + two-line description. Phase 1 pairs them on one row —
+   measured with the copy 24px above the heading's top edge; phases 2 and 3
+   stack them vertically. */
+.process-step__text {
+  display: flex;
+  gap: 40px;
+}
+
+.process-step--2 .process-step__text,
+.process-step--3 .process-step__text {
+  flex-direction: column;
+  gap: 20px;
+}
+
+.process-step__text h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-step--1 .process-step__text h2 {
+  flex: 0 0 440px;
+  margin-top: 24px;
+}
+
+.process-step__text .process-copy {
+  max-width: 500px;
+}
+
+/* --------------------------------------------------------------- gates ---- */
+/* The Services engagement pattern, verbatim: intro left, 2×2 models right. */
+.process-gates {
+  display: grid;
+  grid-template-columns: minmax(0, 641.7fr) minmax(0, 786.3fr);
+  gap: 4px;
+}
+
+.process-gates__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.process-gates__models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.process-gate {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 440px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.process-gate__duration {
+  align-self: flex-end;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-gate__desc {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.process-gate__desc h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-gate--dark {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.process-gate--dark .process-gate__duration {
+  color: rgba(227, 231, 235, 0.6);
+}
+
+/* Orange grid tile, same 41px white grid as the Services page. */
+.process-gates__art {
+  background-color: var(--orange);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      var(--white) 0.75px,
+      var(--white) 1.75px,
+      transparent 2.5px,
+      transparent 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      var(--white) 0.75px,
+      var(--white) 1.75px,
+      transparent 2.5px,
+      transparent 41px
+    );
+  background-position: 0 32.8px, 32.8px 0;
+}
+
+/* --------------------------------------------------------- deliverables -- */
+/* Intro band (heading left, lead right), then four 112px rows with the
+   About-milestone anatomy: fixed number column, title, description. */
+.process-deliv {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.process-deliv__intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 320px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.process-deliv__intro .process-lead {
+  max-width: 480px;
+}
+
+.process-deliv__row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 112px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.process-deliv__num {
+  flex: 0 0 200px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+.process-deliv__row h3 {
+  flex: 0 0 536px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-deliv__row .process-copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------- FAQ ------ */
+/* Intro left, four CSS-only accordions right. Each answer expands from a
+   0fr grid row to 1fr — the only smooth height animation CSS can do. */
+.process-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 641.7fr) minmax(0, 786.3fr);
+  gap: 4px;
+}
+
+.process-faq__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.process-faq__intro .process-lead {
+  max-width: 480px;
+}
+
+.process-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.process-ac {
+  background: var(--bg);
+}
+
+.process-ac__toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.process-ac__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 112px;
+  padding: 40px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  transition: color 0.3s var(--ease);
+}
+
+/* Plus/minus marker built from two bars; the horizontal one rotates away
+   when the row is open. */
+.process-ac__q::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 2px;
+  margin-left: 40px;
+  background: currentColor;
+  box-shadow: 0 -7px 0 currentColor;
+  transition: transform 0.3s var(--ease);
+}
+
+.process-ac__toggle:checked + .process-ac__q::after {
+  transform: rotate(90deg);
+}
+
+.process-ac:hover .process-ac__q,
+.process-ac__toggle:checked + .process-ac__q {
+  color: var(--orange);
+}
+
+.process-ac__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease);
+}
+
+.process-ac__a p {
+  overflow: hidden;
+  max-width: 600px;
+  padding: 0 40px;
+}
+
+.process-ac__toggle:checked ~ .process-ac__a {
+  grid-template-rows: 1fr;
+}
+
+/* Bottom breathing room once the answer is open. */
+.process-ac__toggle:checked ~ .process-ac__a p {
+  margin-bottom: 40px;
+}
+
+/* --------------------------------------------------------------- CTA ------ */
+.process-cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.process-cta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.process-cta__copy h2 {
+  max-width: 640px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.process-cta__copy .process-copy {
+  max-width: 440px;
+}
+
+.process-cta .btn {
+  gap: 8px;
+  letter-spacing: normal;
+  flex: none;
+}
+
+/* ------------------------------------------------------------- animations - */
+.process-hero__content > * {
+  animation: process-fade-up 0.9s var(--ease) both;
+}
+
+.process-hero__meta { animation-delay: 0.05s; }
+.process-hero__intro { animation-delay: 0.12s; }
+.process-hero__title { animation-delay: 0.2s; }
+
+@keyframes process-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------- responsive - */
+
+/* 810–1199px: the hero keeps its blocks but the meta row loses its middle
+   label's spread; facts drop to two columns; the story simplifies to a
+   single column; gates, deliverables and FAQ stack their splits. */
+@media (max-width: 1199px) {
+  .process-h2,
+  .process-cta__copy h2 {
+    font-size: 38px;
+    line-height: 38px;
+  }
+
+  .process-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-stat {
+    min-height: 240px;
+  }
+
+  /* Story: back to normal flow, rebuilt on the original's measured tablet
+     anatomy — centred 130px photo strip, ticker 20px below it, 38px heading,
+     copy, chips — with 322px between phases and a 2708px frame. */
+  .process-story__inner {
+    min-height: 2708px;
+    padding: 0 100px;
+  }
+
+  .process-step {
+    position: static;
+    height: auto;
+    padding-top: 322px;
+  }
+
+  .process-step:first-child { padding-top: 580px; }
+
+  /* Match specificity of the per-step absolute rules above. */
+  .process-step--1 .process-step__media,
+  .process-step--2 .process-step__media,
+  .process-step--3 .process-step__media {
+    position: static;
+    width: auto;
+    height: 130px;
+  }
+
+  .process-step__media img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  /* The figure becomes the positioning context again: step 1's ticker
+     lives inside it in the markup, and the figure's overflow clip would
+     swallow it in flow. Steps 2 and 3 keep their tickers in normal flow. */
+  .process-step--1 .process-step__media,
+  .process-step--2 .process-step__media,
+  .process-step--3 .process-step__media {
+    position: relative;
+    top: auto;   /* the desktop anchors are offsets, not flow positions */
+    left: auto;
+    width: auto;
+    height: 130px;
+  }
+
+  .process-step--1 .process-step__ticker {
+    position: absolute;
+    top: calc(100% + 20px);
+    left: 0;
+    right: 0;
+    bottom: auto;
+  }
+
+  .process-step--2 .process-step__ticker,
+  .process-step--3 .process-step__ticker {
+    position: static;
+    margin: 20px 0 0;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .process-step__ticker-track span {
+    color: var(--ink);
+  }
+
+  /* Heading + copy pair, 38/38 at this width, 20px apart. */
+  .process-step--1 .process-step__text {
+    position: static;
+    margin: 56px 0 0; /* clears the ticker strip hanging below the figure */
+    left: auto;
+    top: auto;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .process-step--2 .process-step__text,
+  .process-step--3 .process-step__text {
+    position: static;
+    margin: 20px 0 0;
+    left: auto;
+    top: auto;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Match the desktop rules' specificity: the 440px basis belongs to the
+     desktop row axis only — on the phone column it would stretch the H2 to
+     440px tall (the classic flex-basis trap). */
+  .process-step--1 .process-step__text h2,
+  .process-step--2 .process-step__text h2,
+  .process-step--3 .process-step__text h2 {
+    flex: none;
+    margin-top: 0;
+    font-size: 38px;
+    line-height: 38px;
+  }
+
+  .process-step__text .process-copy {
+    margin-top: 0;
+  }
+
+  /* Chips: 32px below the copy, indented 20px, 60px gaps. */
+  .process-step--1 .process-step__chips,
+  .process-step--2 .process-step__chips,
+  .process-step--3 .process-step__chips {
+    position: static;
+    top: auto;
+    left: auto;
+    margin: 32px 0 0 20px;
+    color: var(--ink);
+    gap: 60px;
+    max-width: none;
+  }
+
+  /* Gates, deliverables and FAQ stack their two columns. */
+  .process-gates,
+  .process-faq {
+    grid-template-columns: 1fr;
+  }
+
+  /* Tablet hero: the phases stack with a looser row rhythm, which is what
+     gives the original its 1205px height at this width. */
+  .process-hero__phases {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .process-phase dl {
+    margin-top: 32px;
+    gap: 16px;
+  }
+
+  .process-gate {
+    min-height: 400px;
+  }
+
+  .process-deliv__row {
+    min-height: 116px;
+  }
+}
+
+/* 809px and below: phone. Hero padding tightens to 40/20, phases stack, the
+   facts cells drop to 200px, the story keeps the single column, deliverable
+   rows stack their three columns, and the CTA stacks. */
+@media (max-width: 809px) {
+  .process-h2,
+  .process-cta__copy h2 {
+    font-size: 32px;
+    line-height: 32px;
+  }
+
+  .process-hero__content {
+    padding: 40px 20px 20px;
+  }
+
+  @media (max-width: 460px) {
+    .process-hero__intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    /* The original's lead column narrows on phone, wrapping the sentence
+       over four lines — this is what makes its intro block 208px tall. */
+    .process-hero__intro .process-lead {
+      max-width: 260px;
+    }
+  }
+
+  .process-hero__phases {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Tablet hero: the phases stack, which is what gives the original its
+     1205px height at this width. */
+
+  /* Phone phases use the measured tight rhythm: head 28 + 16 + 3 rows
+     + 2 gaps = 116px each, as on the original. */
+  .process-phase dl {
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .process-stat {
+    min-height: 200px;
+    padding: 40px 20px;
+  }
+
+  /* Phone: the gate models collapse to one column and the art tile becomes
+     the site's 240px strip. */
+  .process-gates__models {
+    grid-template-columns: 1fr;
+  }
+
+  .process-gates__art {
+    height: 240px;
+  }
+
+  /* Deliverable rows collapse to a single column on phone. */
+  .process-deliv__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 40px 20px;
+  }
+
+  /* The 200px basis belongs to the desktop row axis only. */
+  .process-deliv__num {
+    flex: none;
+  }
+
+  .process-deliv__row h3 {
+    flex: none;
+    width: 100%;
+  }
+
+  .process-story__inner {
+    min-height: 2540px;
+    padding: 0 40px;
+  }
+
+  /* Measured inter-phase gaps on phone: 255px before phase 2, 273 before
+     phase 3, so the strips land at the original's canvas offsets. */
+  .process-step {
+    padding-top: 255px;
+  }
+
+  .process-step:first-child {
+    padding-top: 476px;
+  }
+
+  .process-step:last-child {
+    padding-top: 273px;
+  }
+
+  .process-step__text h2 {
+    font-size: 32px;
+    line-height: 32px;
+  }
+
+  .process-step--1 .process-step__chips,
+  .process-step--2 .process-step__chips,
+  .process-step--3 .process-step__chips {
+    margin: 32px 0 0 20px;
+    max-width: 200px;
+    row-gap: 60px;
+  }
+
+  .process-gate {
+    min-height: 400px;
+    padding: 40px 20px;
+  }
+
+  .process-gates__art {
+    min-height: 240px;
+  }
+
+  .process-deliv__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 0;
+    padding: 40px 20px;
+  }
+
+  .process-deliv__row h3 {
+    flex: none;
+    width: 100%;
+  }
+
+  .process-ac__q {
+    min-height: 0;
+    padding: 32px 20px;
+    align-items: flex-start;
+  }
+
+  /* Narrow phones: the questions wrap, so they step down to 20/24 — the
+     original's rows stay 112px tall at this width. */
+  @media (max-width: 460px) {
+    .process-ac__q {
+      font-size: 20px;
+      line-height: 24px;
+    }
+  }
+
+  .process-ac__a p {
+    padding: 0 20px 32px;
+  }
+
+  .process-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    min-height: 0;
+  }
+}
+
+/* Reduced motion: freeze the tickers, the progress bar and the reveal
+   curtains; base.css already collapses the entrance animations. */
+@media (prefers-reduced-motion: reduce) {
+  .process-hero__marquee-track,
+  .process-step__ticker,
+  .process-track__fill,
+  .process-step__reveal {
+    animation: none;
+  }
+
+  .process-step__reveal {
+    transform: translateY(-101%);
+  }
+}

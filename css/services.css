@@ -1,0 +1,483 @@
+/* ==========================================================================
+   CROX — Services page
+   Desktop reference: 1440px, inside the shared 4px ink frame:
+     Hero 724 (intro 641.7 / grid 786.3) | Engagement 884 (models 786.3 /
+     intro 641.7) | CTA 360
+   Breakpoints mirror the original: 1200 desktop, 810 tablet, 809 phone.
+   All four service icons are local SVGs; every behaviour below is CSS-only.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- page frame -- */
+/* Ink background + 4px gaps produce the hairlines between every section.
+   The body's 0.01em tracking is reset: this page measures normal everywhere. */
+.services-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+  background: var(--ink);
+  letter-spacing: normal;
+}
+
+/* Lock the page behind the CSS-only mobile menu, same as the other pages. */
+body.page-services:has(.nav-toggle:checked) {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------- type ------ */
+/* Section headings step 48 → 38 → 32 across the breakpoints, matching the
+   measured H2s on the original at 1440 / 1199 / 768. */
+.services-h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* Body copy preset: Geist 14/18 light with the 0.14px tracking. */
+.services-copy {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.14px;
+}
+
+/* 18/28 lead paragraphs used in both intro columns. The hero lead shares
+   this spec through its own class below. */
+.services-lead {
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+.services-hero__lead {
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+/* Small labels (card numbers, card footers, durations) — Apfel 14/16. */
+.services-card__num,
+.services-card__foot,
+.services-model__duration {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* Card titles and model titles share the 26/32 display preset. */
+.services-card__summary h3,
+.services-model__desc h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- hero ----- */
+/* Split 641.7 / 786.3 at 1440px. The grid stretches the intro to the height
+   of the 2×360 card column, so no fixed hero height is needed. */
+.services-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 641.7fr) minmax(0, 786.3fr);
+  gap: 4px;
+}
+
+/* Query container for the fit-text title; flex column pins the lead group to
+   the bottom while the title stays at the top. `overflow: clip` keeps any
+   pathological state (e.g. the fallback font while the webfont swaps in)
+   inside the panel instead of painting over the neighbouring cards. */
+.services-hero__intro {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 80px;
+  padding: 40px;
+  overflow: clip;
+  background: var(--bg);
+}
+
+/* Framer's fit-text resolves to 128.4px at a 561.7px content width. With the
+   real Apfel 500 webfont "SERVICES" advances 4.35em, so 22.5cqw fits with 2%
+   slack — this is the value every non-WebKit browser gets. */
+.services-hero__title {
+  font-family: var(--font-display);
+  font-size: 22.5cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Safari/WebKit gate, calibrated on this machine. `hanging-punctuation` is a
+   real CSS property only WebKit implements, so this block applies to Safari
+   (macOS and iOS) and to nothing else. On this Mac, Safari does not load the
+   webfonts, so the headline falls back to Helvetica and runs 9% wider; 20.6cqw
+   (measured, tested) fits that state. Chrome, Firefox and Edge keep 22.5cqw. */
+@supports (hanging-punctuation: none) {
+  .services-hero__title {
+    /* 20.6 was tested to fit; 20.5 adds 0.5% margin so the narrow desktop
+       widths (worst: 1366px) also stay inside in the fallback state. */
+    font-size: 20.5cqw;
+  }
+}
+
+.services-hero__lead-group {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Original button: orange with ink text, filling with WHITE on hover.
+   The shared .btn primitive already handles size, sliding fill and arrow. */
+.services-hero .btn {
+  gap: 8px;                 /* measured 8px, not the footer's 18px */
+  letter-spacing: normal;   /* this page's labels track normally */
+  align-self: flex-start;
+}
+
+.services-hero .btn--orange::before {
+  background: var(--white);
+}
+
+.services-hero .btn--orange:hover {
+  color: var(--ink); /* label stays ink on the white fill */
+}
+
+/* --------------------------------------------------------- service cards -- */
+/* 2×2, 4px gaps, each card 360px tall on desktop (320 on phone). */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.services-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* top row / summary / footer spread evenly */
+  /* No fixed gap: the 38px between blocks on desktop is simply the leftover
+     of the 360px frame, and the same rule yields the original's tighter 18px
+     spacing when the frame drops to 320px on phone. */
+  gap: 0;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.4s var(--ease);
+}
+
+/* Number top-left, icon top-right — the icon keeps its 80×80 box. */
+.services-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.services-card__top img {
+  flex: none;
+  width: 80px;
+  height: 80px;
+}
+
+/* Title + description, 20px apart, sitting above the footer.
+   Framer fixes the description at a 36px (2-line) frame and clips the
+   overflow — at 311px two of the four descriptions run to a third line,
+   which the original hides. The same fixed frame reproduces that exactly. */
+.services-card__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.services-card__summary .services-copy {
+  height: 36px;
+  overflow: hidden;
+}
+
+/* Footer strip: label left, arrow right, 20px of air above it. */
+.services-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 20px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.services-card__foot .arrow {
+  font-family: var(--font-body);
+  transition: transform 0.35s var(--ease);
+}
+
+/* Hover, measured on the original: the whole tile floods orange while every
+   label keeps its ink colour. */
+.services-card:hover {
+  background-color: var(--orange);
+}
+
+.services-card:hover .services-card__foot .arrow {
+  transform: translateX(4px);
+}
+
+/* ------------------------------------------------------------- engagement -- */
+/* Mirrored split: models 786.3 / intro 641.7, models first in source order. */
+.services-engage {
+  display: grid;
+  grid-template-columns: minmax(0, 786.3fr) minmax(0, 641.7fr);
+  gap: 4px;
+}
+
+/* 2×2 cells, 440px tall on desktop; the frame steps down to 400 at tablet
+   and stays there on phone, matching the original at every width. */
+.services-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.services-model {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* duration top, description bottom */
+  min-height: 440px;
+  padding: 40px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.services-model__duration {
+  align-self: flex-end; /* the original pins durations to the top-right */
+}
+
+.services-model__desc {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Dark variant: ink background, text in the page background colour, and the
+   duration at 60% opacity — all measured from the original. */
+.services-model--dark {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.services-model--dark .services-model__duration {
+  color: rgba(227, 231, 235, 0.6);
+}
+
+/* Decorative tile: orange with a white 41px grid. The original draws two
+   repeating gradients phase-shifted by ~32.8px; the phase is preserved via
+   background-position. Stretches to its grid cell on desktop and tablet. */
+.services-model__art {
+  background-color: var(--orange);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      var(--white) 0.75px,
+      var(--white) 1.75px,
+      transparent 2.5px,
+      transparent 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      var(--white) 0.75px,
+      var(--white) 1.75px,
+      transparent 2.5px,
+      transparent 41px
+    );
+  background-position: 0 32.8px, 32.8px 0;
+}
+
+/* Right intro column: lead first, heading below it, top-aligned. The grid
+   stretches the panel to the models' 884px, leaving clean air underneath. */
+.services-engage__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+/* --------------------------------------------------------------- CTA ------- */
+/* 360px white band: copy bottom-left, dark button bottom-right. The original
+   keeps 40px side padding even on phone, unlike the other sections. */
+.services-cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.services-cta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.services-cta__copy h2 {
+  max-width: 640px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.services-cta__copy .services-copy {
+  max-width: 440px;
+}
+
+/* Dark button; services.css only retunes gap/tracking like the hero one. */
+.services-cta .btn {
+  gap: 8px;
+  letter-spacing: normal;
+  flex: none;
+}
+
+/* ------------------------------------------------------------- animations -- */
+/* Entrance only: the title rises first, then the lead and button fade in.
+   Everything below the fold uses the shared scroll-driven .reveal utility. */
+.services-hero__title {
+  animation: services-rise 1s var(--ease) both;
+}
+
+.services-hero__lead-group {
+  animation: services-fade-up 0.9s var(--ease) 0.18s both;
+}
+
+.services-grid {
+  animation: services-fade-up 0.9s var(--ease) 0.3s both;
+}
+
+@keyframes services-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes services-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------- responsive -- */
+
+/* 810–1199px: both splits stack into single columns. The service grid stays
+   2×2 with 360px cards; the models keep 2×2 but drop to 400px cells. */
+@media (max-width: 1199px) {
+  .services-h2,
+  .services-cta__copy h2 {
+    font-size: 38px;
+    line-height: 38px;
+  }
+
+  .services-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .services-engage {
+    grid-template-columns: 1fr;
+  }
+
+  /* Engagement cells step down to the original's 400px from tablet on. */
+  .services-model {
+    min-height: 400px;
+  }
+}
+
+/* 809px and below: phone. Only the two intro columns tighten to 40/20 —
+   the cards, model cells and CTA keep their 40px side padding, exactly as
+   measured on the original at 768 and 390. Everything collapses to one
+   column, the pattern tile becomes a 240px strip and the CTA stacks. */
+@media (max-width: 809px) {
+  .services-h2,
+  .services-cta__copy h2 {
+    font-size: 32px;
+    line-height: 32px;
+  }
+
+  .services-hero__intro {
+    padding: 40px 20px;
+  }
+
+  .services-hero {
+    gap: 4px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Card height drops to the original's 320px; content spreads the same way. */
+  .services-card {
+    min-height: 320px;
+  }
+
+  .services-engage__intro {
+    padding: 40px 20px;
+  }
+
+  .services-models {
+    grid-template-columns: 1fr;
+  }
+
+  /* On phone the tile is a lone grid row, so it needs an explicit height —
+     the original shows the same 240px strip at 768 and 390. */
+  .services-model__art {
+    height: 240px;
+  }
+
+  .services-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    min-height: 0;
+  }
+}
+
+/* Reduced motion: base.css collapses the shared reveals; disable the hero
+   keyframes so the finished state paints immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .services-hero__title,
+  .services-hero__lead-group,
+  .services-grid {
+    animation: none;
+  }
+}

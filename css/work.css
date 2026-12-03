@@ -1,0 +1,416 @@
+/* ==========================================================================
+   CROX — Work page
+   Desktop reference: 1440px (hero 604 / strip 56 / 2×752 cards / footer)
+   Breakpoints mirror the original: 1200 desktop, 810 tablet, 809 phone.
+   Every image is local; all motion below is CSS-only.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- page frame -- */
+
+.work-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+  background: var(--ink);
+}
+
+/* --------------------------------------------------------------- hero ----- */
+/* Desktop split is 866.3 / 561.7 at 1432px inner width, i.e. 1.542:1. */
+
+.work-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.542fr) minmax(0, 1fr);
+  gap: 4px;
+  min-height: 604px;
+}
+
+.work-hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* headline sits low above the intro, as on the original */
+  gap: 20px;
+  padding: 40px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* "WORK" is an SVG fit-text headline on the original site. The calc below
+   reproduces that behaviour: fill the left column at 1200px+, then the full
+   width once the hero stacks. No tracking, or the fitted width falls short.
+   The 0.365 factor (not the exact 0.3726 fit) leaves ~2% slack: Framer
+   re-measures its fit-text at runtime, but a static value needs margin so
+   subpixel rounding at any zoom can't push the last K out of the column. */
+.work-hero__title {
+  font-family: var(--font-display);
+  font-size: calc((60.5vw - 84.84px) * 0.365);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: work-title-in 1.1s var(--ease) both;
+}
+
+.work-hero__intro {
+  max-width: 460px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.14px;
+  animation: work-fade-up 0.9s var(--ease) 0.2s both;
+}
+
+/* ------------------------------------------------------- project index ---- */
+/* Four stacked links. 148px rows on desktop, 128px from 1199px down. */
+
+.work-index {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.work-index__row {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 148px;
+  padding: 24px 40px;
+  color: var(--ink);
+  background: var(--bg);
+  animation: work-row-in 0.8s var(--ease) both;
+  transition: color 0.35s var(--ease);
+}
+
+/* staggered entrance, matching the original's cascade */
+.work-index__row:nth-child(2) { animation-delay: 0.08s; }
+.work-index__row:nth-child(3) { animation-delay: 0.16s; }
+.work-index__row:nth-child(4) { animation-delay: 0.24s; }
+
+.work-index__meta,
+.work-index__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.work-index__meta {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.work-index__num {
+  flex: 0 0 auto;
+  transition: color 0.35s var(--ease);
+}
+
+.work-index__tags {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.work-index__title {
+  align-items: flex-end; /* arrow lands on the last line when the title wraps */
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.work-index__arrow {
+  flex: 0 0 auto;
+  padding-right: 8px; /* matches the 8px inset before the row edge */
+  font-size: inherit;
+  line-height: inherit;
+  transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+/* The original only nudges the arrow; the row keeps its light background. */
+.work-index__row:hover .work-index__num,
+.work-index__row:hover .work-index__arrow {
+  color: var(--orange);
+}
+
+.work-index__row:hover .work-index__arrow {
+  transform: translateX(8px);
+}
+
+/* --------------------------------------------------------- list header ---- */
+
+.work-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 56px;
+  padding: 20px 40px;
+  overflow: clip;
+  background: var(--bg);
+}
+
+.work-list-head h2 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Static arrow run on the original — 168px wide, hidden below 810px. */
+.work-list-head__stream {
+  flex: 0 0 auto;
+  width: 168px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- grid ------- */
+/* 714×752 cards on desktop: image 476 + body 220 + footer 56. The image keeps
+   its 3:2 ratio at every width, so card heights fall out automatically. */
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--ink);
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--white);
+  animation: work-card-in 0.9s var(--ease) both;
+}
+
+.work-card:nth-child(2) { animation-delay: 0.07s; }
+.work-card:nth-child(3) { animation-delay: 0.14s; }
+.work-card:nth-child(4) { animation-delay: 0.21s; }
+
+.work-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 714 / 476;
+  overflow: hidden;
+  background: #0b0c0d;
+}
+
+.work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease), filter 0.7s var(--ease);
+}
+
+/* orange rule under the image — same hover language as the home page cards */
+.work-card__media::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease);
+}
+
+.work-card:hover .work-card__media img {
+  transform: scale(1.035);
+  filter: contrast(1.03);
+}
+
+.work-card:hover .work-card__media::after {
+  transform: scaleX(1);
+}
+
+.work-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 220px; /* fixed, so every card lines up even when titles wrap */
+  padding: 40px;
+}
+
+/* Keep text blocks at their natural height. Without this, a two-line title
+   gets flex-shrunk on narrow screens and the summary creeps upward. */
+.work-card__body > * {
+  flex-shrink: 0;
+}
+
+.work-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.work-card__title {
+  min-height: 32px; /* reserves one 32px line, keeping summaries aligned */
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.work-card__title a {
+  transition: color 0.3s var(--ease);
+}
+
+.work-card__title a:hover {
+  color: var(--orange);
+}
+
+/* The original clips summaries to two lines on small screens. */
+.work-card__summary {
+  max-width: 440px;
+  height: 36px;
+  overflow: clip;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.14px;
+}
+
+.work-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 56px;
+  padding: 20px 40px;
+  border-top: 1px solid var(--hair-soft);
+}
+
+.work-card__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.work-card__foot .arrow {
+  font-family: var(--font-body);
+  transition: transform 0.35s var(--ease);
+}
+
+.work-card:hover .work-card__foot .arrow {
+  transform: translateX(5px);
+}
+
+/* ------------------------------------------------------------- animations -- */
+
+@keyframes work-title-in {
+  from { opacity: 0; transform: translateY(48px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes work-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes work-row-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes work-card-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------- responsive -- */
+
+/* 810–1199: stacked hero (fit-text title fills the width), index rows 128px,
+   grid still two columns. */
+@media (max-width: 1199px) {
+  .work-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .work-hero__text {
+    min-height: 0;
+  }
+
+  .work-hero__title {
+    font-size: calc((100vw - 88px) * 0.365);
+  }
+
+  .work-index__row {
+    min-height: 128px;
+  }
+}
+
+/* 809 and below: phone layout — single-column grid, 20px hero padding,
+   360px minimum hero so the composition keeps its breathing room. */
+@media (max-width: 809px) {
+  .work-hero__text {
+    min-height: 360px;
+    padding: 40px 20px;
+  }
+
+  .work-hero__title {
+    font-size: calc((100vw - 48px) * 0.365);
+  }
+
+  .work-index__title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .work-list-head__stream {
+    display: none;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Safari/WebKit gate, same reasoning as the other pages: on this Mac, Safari
+   falls back to Helvetica where "WORK" advances 3.10em instead of Apfel's
+   2.68em (13% wider), so the fit factor drops from 0.365 to 0.3165. The
+   three formulas mirror the breakpoints above; every other browser keeps
+   the webfont-calibrated values. */
+@supports (hanging-punctuation: none) {
+  .work-hero__title {
+    font-size: calc((60.5vw - 84.84px) * 0.3165);
+  }
+
+  @media (max-width: 1199px) {
+    .work-hero__title {
+      font-size: calc((100vw - 88px) * 0.3165);
+    }
+  }
+
+  @media (max-width: 809px) {
+    .work-hero__title {
+      font-size: calc((100vw - 48px) * 0.3165);
+    }
+  }
+}

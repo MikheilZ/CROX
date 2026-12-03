@@ -1,0 +1,33 @@
+# --- the QA workbench ---------------------------------------------------
+# _ref/ holds the verification harness, its screenshots, node_modules
+# and scrapes of the original site — work material, not part of the
+# site. Kept locally, never committed.
+/_ref/
+
+# --- macOS -------------------------------------------------------------
+.DS_Store
+
+# --- editors -----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+
+# --- Node / QA-harness deps -------------------------------------------
+# the _ref/*.mjs scripts pull in playwright; its deps and artifacts
+# are machine-local, not part of the site
+node_modules/
+npm-debug.log*
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# --- Python (the _ref page generators) --------------------------------
+__pycache__/
+*.pyc
+
+# --- Vercel ------------------------------------------------------------
+.vercel/
+
+# --- misc --------------------------------------------------------------
+*.log

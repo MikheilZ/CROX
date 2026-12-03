@@ -1,0 +1,667 @@
+/* ==========================================================================
+   CROX — About page
+   Desktop reference: 1440px. The page sits inside the site's 4px ink frame:
+     Hero 604 | Photo 716 | Principles 724 | Milestones head 56 |
+     Milestones 596 | Team head 56 | Team 1277.3 | CTA 360 | Footer
+   Breakpoints mirror the original Framer build: 1200 desktop, 810 tablet,
+   809 phone. Work.css supplies the shared 56px list-head strip at the end.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- page frame -- */
+/* Ink background + 4px gaps produce the hairlines between every section.
+   The frame padding repeats the 4px outer border used across the site. */
+.about-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+  background: var(--ink);
+}
+
+/* Lock the page behind the CSS-only mobile menu. :has() lets the checked
+   checkbox style its ancestor without any JavaScript. */
+body.page-about:has(.nav-toggle:checked) {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------- type ------ */
+/* The original sets all display type in Apfel at normal tracking. The body
+   copy is Geist 14/18 with 0.14px tracking, matching the measured preset. */
+.about-h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.about-copy {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.14px;
+}
+
+/* --------------------------------------------------------------- hero ----- */
+/* Split 754 / 674 at 1440px. Hero intro and stat block are exactly 604px tall,
+   so the hero's bottom edge lines up with the top of the team photo. */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 754fr) minmax(0, 674fr);
+  gap: 4px;
+  background: transparent;
+}
+
+/* The title is Framer fit-text on the original. `container-type` makes the
+   panel a query container, so cqw resolves against its 674px content box.
+   "ABOUT" advances 3.10em, so 31.5cqw leaves ~2% slack: Framer re-measures
+   its fit-text at runtime and can run edge to edge, but a static cqw needs
+   margin so no engine, zoom level or subpixel rounding pushes the last
+   glyph past the panel's overflow: hidden. Still within 2% of the original's
+   measured 215.7 / 355.5 / 230.4 / 109.4px heights at every breakpoint. */
+.about-hero__intro {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* title top, manifesto bottom */
+  gap: 80px;
+  min-height: 604px;
+  padding: 40px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.about-hero__title {
+  font-family: var(--font-display);
+  font-size: 31.5cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Safari/WebKit gate, same reasoning as Services: on this Mac, Safari falls
+   back to Helvetica where "ABOUT" advances 3.45em instead of Apfel's 3.10em
+   (8.6% wider). 28.4cqw fits that fallback state; every other browser keeps
+   the 31.5cqw webfont value above. */
+@supports (hanging-punctuation: none) {
+  .about-hero__title {
+    font-size: 28.4cqw;
+  }
+}
+
+/* 18/28 manifesto, capped at 600px so it wraps over three lines on desktop. */
+.about-hero__manifesto {
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+/* --------------------------------------------------------------- stats ----- */
+/* 2×2 checkerboard: orange / pattern / light / dark. Each desktop cell is
+   335×300; the 4px gaps expose the hero's ink background. */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* number top, label bottom */
+  min-height: 300px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.about-stat__value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+}
+
+.about-stat__label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.about-stat--orange {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+/* Number is the page background colour; the label sits back at 60% opacity. */
+.about-stat--dark {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.about-stat--dark .about-stat__value {
+  color: var(--bg);
+}
+
+.about-stat--dark .about-stat__label {
+  color: rgba(227, 231, 235, 0.6);
+}
+
+/* Diagonal hatch copied from the original's repeating gradient: 13px period
+   at -60deg, with a 1px #969696 line and a two-pixel antialiased edge. */
+.about-stat--pattern {
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    -60deg,
+    transparent 0px,
+    #969696 0.75px,
+    #969696 1.75px,
+    transparent 2.5px,
+    transparent 13px
+  );
+}
+
+/* --------------------------------------------------------------- photo ----- */
+/* 2:1 desktop crop, 1.6:1 on tablet, 1.4:1 on phone. The 80vh cap matches the
+   original and explains the 720px height captured at a 900px-tall tablet. */
+.about-photo {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  max-height: 80vh;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Framer's focal point, measured from the original: 50.5% across, 17.8%
+     down. The low vertical value keeps every head inside the wide crop. */
+  object-position: 50.5% 17.8%;
+}
+
+/* ----------------------------------------------------------- principles ---- */
+/* Desktop: 641.7px intro + 786.3px grid. Both columns are 724px tall, built
+   from two 360px rows plus the 4px gap. */
+.about-principles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.225fr);
+  gap: 4px;
+}
+
+.about-principles__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.about-principles__intro .about-copy {
+  max-width: 360px;
+}
+
+.about-principles__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* White cards; the number stays top-left and the text group sits on the
+   bottom edge on desktop. `gap` is a minimum, `space-between` adds the rest. */
+.about-principle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--white);
+}
+
+.about-principle__num {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  transition: color 0.3s var(--ease);
+}
+
+.about-principle__text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Descriptions never run wider than 600px, even when the card is 760px on
+   tablet. This is what makes principles 03 and 04 wrap to two lines there. */
+.about-principle__text .about-copy {
+  max-width: 600px;
+}
+
+.about-principle h3,
+.about-member h3,
+.about-milestone h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* A small, site-consistent hover: the index number turns orange. */
+.about-principle:hover .about-principle__num {
+  color: var(--orange);
+}
+
+/* --------------------------------------------------------------- strip ----- */
+/* Reuses .work-list-head. The original removes the arrow stream below 1200px,
+   one breakpoint earlier than the Work page. */
+@media (max-width: 1199px) {
+  .about-list-head .work-list-head__stream {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------- milestones ---- */
+/* Five rows, 116px tall on desktop: 40px padding + a 36px description line.
+   The year is fixed at 200px; title and description split the remaining width. */
+.about-milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-milestone {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 116px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.about-milestone__year {
+  flex: 0 0 200px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: normal;
+}
+
+.about-milestone h3,
+.about-milestone .about-copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------- team ------ */
+/* Six cells: five people plus a decorative tile, in 3 / 2 / 1 columns.
+   A member card is a square photo plus the same 162px info block every time. */
+.about-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.about-member {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.about-member__photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #0b0c0d;
+}
+
+.about-member__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+/* Subtle portrait zoom; the card itself is not a link, so no lift or shadow. */
+.about-member:hover .about-member__photo img {
+  transform: scale(1.03);
+}
+
+/* 40 + 16 + 8 + 32 + 8 + 18 + 40 = 162px, matching the original at all widths. */
+.about-member__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 162px;
+  padding: 40px;
+}
+
+.about-member__discipline {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+/* Decorative orange grid on ink. Two 100.5px repeating gradients recreate the
+   original's 1px lines; positions approximate its 68px / 32px offsets.
+   The pseudo-elements give the tile the same square-photo + 162px height as a
+   member card, so it stretches correctly in every column count. */
+.about-team__pattern {
+  background-color: var(--ink);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      var(--orange) 0.75px,
+      var(--orange) 1.25px,
+      transparent 2px,
+      transparent 100.5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      var(--orange) 0.75px,
+      var(--orange) 1.25px,
+      transparent 2px,
+      transparent 100.5px
+    );
+  background-position: 0 32px, 68px 0;
+}
+
+.about-team__pattern::before {
+  content: "";
+  display: block;
+  padding-top: 100%; /* square, like the portrait above every info block */
+}
+
+.about-team__pattern::after {
+  content: "";
+  display: block;
+  height: 162px; /* matches .about-member__info */
+}
+
+/* --------------------------------------------------------------- CTA ------- */
+/* 360px orange band: copy bottom-left, button bottom-right. The dark button
+   fills with the page background on hover using a sliding pseudo-element. */
+.about-cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 360px;
+  padding: 40px;
+  background: var(--orange);
+}
+
+.about-cta__copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.about-cta h2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.about-cta__copy .about-copy {
+  max-width: 440px;
+}
+
+.about-cta__btn {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 56px;
+  padding: 0 24px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-cta__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease);
+}
+
+.about-cta__btn .arrow {
+  font-family: var(--font-body);
+  transition: transform 0.35s var(--ease);
+}
+
+.about-cta__btn:hover {
+  color: var(--ink);
+}
+
+.about-cta__btn:hover::before {
+  transform: translateY(0);
+}
+
+.about-cta__btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ------------------------------------------------------------- animations -- */
+/* Entrance only: the hero title rises, then the manifesto and each stat cell
+   cascade in. Everything below the fold uses the shared .reveal utility. */
+.about-hero__title {
+  animation: about-title-in 1s var(--ease) both;
+}
+
+.about-hero__manifesto {
+  animation: about-fade-up 0.9s var(--ease) 0.18s both;
+}
+
+.about-stat {
+  animation: about-fade-up 0.8s var(--ease) both;
+}
+
+.about-stat:nth-child(2) { animation-delay: 0.06s; }
+.about-stat:nth-child(3) { animation-delay: 0.12s; }
+.about-stat:nth-child(4) { animation-delay: 0.18s; }
+
+@keyframes about-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes about-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------- responsive -- */
+
+/* 810–1199px: hero stacks. The title still fills the full content width via
+   cqw; stats stay 2×2 but each cell is 300px tall. Principles stack their
+   intro above a 2-column grid. Team drops to two columns. */
+@media (max-width: 1199px) {
+  .about-h2 {
+    font-size: 38px;
+    line-height: 38px;
+  }
+
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero__intro {
+    min-height: 400px; /* matches the original tablet minimum */
+    justify-content: flex-start;
+  }
+
+  /* Tablet photo crop: 1.6:1, still capped by the shared 80vh max-height. */
+  .about-photo {
+    aspect-ratio: 1.6 / 1;
+  }
+
+  .about-principles {
+    grid-template-columns: 1fr;
+  }
+
+  .about-team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-cta h2 {
+    font-size: 38px;
+    line-height: 38px;
+  }
+}
+
+/* 809px and below: phone. Hero padding tightens to 40/20, stat cells become
+   200px tall with 40px numbers, milestones stack, team goes single-column,
+   and the CTA turns into a vertical flow. */
+@media (max-width: 809px) {
+  .about-h2 {
+    font-size: 32px;
+    line-height: 32px;
+  }
+
+  .about-hero__intro {
+    min-height: 0;
+    padding: 40px 20px;
+  }
+
+  .about-stat {
+    min-height: 200px;
+  }
+
+  .about-stat__value {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .about-principles__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cards become content-height: number, 40px gap, then the text group. */
+  .about-principle {
+    justify-content: flex-start;
+    gap: 40px;
+    min-height: 0;
+  }
+
+  /* Phone photo loses the 80vh cap; 1.4:1 is the original crop. */
+  .about-photo {
+    aspect-ratio: 1.4 / 1;
+    max-height: none;
+  }
+
+  /* Timeline rows stack. The description is capped at 600px and centred, so
+     at 768px it insets by 40px but at 390px it fills the content width. */
+  .about-milestone {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 0;
+  }
+
+  .about-milestone__year {
+    flex: none;
+    width: 100%;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .about-milestone h3,
+  .about-milestone .about-copy {
+    flex: none;
+    width: 100%;
+  }
+
+  .about-milestone .about-copy {
+    max-width: 600px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .about-team {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phone-specific grid offsets, measured from the original 390px capture. */
+  .about-team__pattern {
+    background-position: 0 40px, 97px 0;
+  }
+
+  .about-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 40px;
+    min-height: 0;
+  }
+
+  .about-cta__copy {
+    width: 100%;
+  }
+
+  .about-cta h2 {
+    font-size: 32px;
+    line-height: 32px;
+  }
+}
+
+/* Reduced motion: base.css already collapses durations and reveals; disabling
+   the hero keyframes keeps the finished state from the first paint. */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__title,
+  .about-hero__manifesto,
+  .about-stat {
+    animation: none;
+  }
+}
