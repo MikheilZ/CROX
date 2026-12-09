@@ -2725,7 +2725,14 @@ body:has(.nav-toggle:checked) {
 
   .philosophy__grid {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 280px 260px 260px 280px;
+    /* phone: lead + the two cards only, as on the original (178/300/300).
+       The decorative cells are a desktop/tablet checkerboard flourish;
+       stacked here they were two blank white boxes. */
+    grid-template-rows: auto 280px 280px;
+  }
+
+  .phil-cell {
+    display: none;
   }
 
   .philosophy__lead {

@@ -39,6 +39,50 @@
   font-display: swap;
 }
 
+/* IBM Plex Mono ships as a TTF: the accent face for metadata, labels and
+   technical readouts. Its even advance width makes numbers and tags line
+   up like a ledger, which is exactly the studio's voice. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The mono accent, with its whole lifecycle in one class:
+   - responsive size: clamp() follows the viewport,
+   - entrance: a short clip reveal on load,
+   - hover: colour + tracking shift, both eased.
+   Purely decorative where applied, so it never changes layout. */
+.font-mono {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  font-size: clamp(11px, 0.9vw, 14px);
+  letter-spacing: 0.04em;
+  animation: mono-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              letter-spacing 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-mono:hover {
+  color: var(--orange, #ff5f14);
+  letter-spacing: 0.12em;
+}
+
+@keyframes mono-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 -1% 0 0); }
+}
+
+/* The reveal is decoration, not information: with reduced motion the
+   text is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .font-mono {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* --------------------------------------------------------- global bits --- */
 
 html {
@@ -74,9 +118,33 @@ body:has(.nav-toggle:checked) {
   transform: translateY(0) rotate(-45deg);
 }
 
+/* ------------------------------------------------------------- forms ---- */
+/* Native validation, CSS-only. A field the browser has judged invalid
+   AFTER the user interacted with it (:user-invalid, not :invalid, so
+   nothing lights up on first load) gets the brand underline, its label
+   turns brand, and its inline hint appears. The browser's own bubble
+   still shows on submit because the form has no novalidate. */
+.form-field :user-invalid {
+  border-color: var(--orange, #ff5f14);
+}
+.form-field:has(:user-invalid) .form-label {
+  color: var(--orange, #ff5f14);
+}
+.form-field:has(:user-invalid) .form-error {
+  display: block;
+}
+
 /* ------------------------------------------------------------- reveal ---- */
-/* Scroll-driven entrance: pure CSS via a view() timeline. The keyframes come
-   from the per-page @theme block; only the timeline wiring lives here. */
+/* Scroll-driven entrance: pure CSS via a view() timeline.
+   The keyframes are defined HERE, not in a page's @theme: Tailwind v4
+   tree-shakes @keyframes down to the ones a utility class references in
+   markup, and .reveal is plain CSS, so an @theme copy would silently
+   never be emitted. Anything this file animates must own its keyframes. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 @supports (animation-timeline: view()) {
   .reveal {
     animation: reveal-up both;

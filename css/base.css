@@ -65,7 +65,6 @@ html {
 
 body {
   margin: 0;
-  min-width: 500px; /* the site's supported floor */
   padding-top: var(--header-h);
   background: var(--ink);
   color: var(--ink);
@@ -299,7 +298,6 @@ label {
 
 .site-header {
   position: fixed;
-  min-width: 500px;
   top: 0;
   left: 0;
   right: 0;
@@ -465,7 +463,6 @@ label {
 
 .mobile-panel {
   position: fixed;
-  min-width: 500px;
   top: var(--header-h);
   right: 0;
   bottom: 0;
