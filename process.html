@@ -225,50 +225,53 @@
     </section>
 
     <!-- ============================================================== STORY
-         Three 1000px zones on desktop (lg:), cleanly stacked below 1080px.
-         Each phase stays strictly inside its own 1000px zone so nothing
-         bleeds into the next step or collides across columns. -->
+         Three stacked desktop zones (860 / 760 / 1000px), cleanly stacked
+         below 1080px. Each phase stays strictly inside its own zone so
+         nothing bleeds into the next step or collides across columns. -->
     <section class="process-story bg-ink p-1" aria-label="The three phases">
-      <div class="process-story__inner bg-paper px-5 py-12 md:px-10 md:py-20 lg:min-h-[3000px] lg:px-20 lg:py-0">
+      <div class="process-story__inner bg-paper px-5 py-12 md:px-10 md:py-20 lg:min-h-[2620px] lg:px-20 lg:py-0">
 
         <!-- Phase 1: full-width photo with an ink ticker bar directly beneath,
-             heading + copy side-by-side below, chips flush-left under copy. -->
-        <article class="process-step process-step--1 relative pb-16 md:pb-24 lg:h-[1000px] lg:pb-0">
+             heading + copy in a two-column grid, chips under the copy. -->
+        <article class="process-step process-step--1 relative pb-16 md:pb-24 lg:h-[860px] lg:pb-0">
           <figure class="process-step__media relative h-[200px] w-full overflow-hidden md:h-[300px] lg:absolute lg:left-10 lg:top-[100px] lg:h-[560px] lg:w-[calc(100%-80px)]">
             <img class="h-full w-full object-cover object-[50%_40%] lg:object-center" src="assets/media/process-assess.jpg" alt="Close-up of a turbine fan with machined metal blades" loading="lazy">
             <span class="process-step__reveal absolute inset-0 bg-paper animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
           </figure>
 
-          <div class="process-step__ticker relative mt-4 overflow-hidden bg-ink py-2.5 lg:absolute lg:left-10 lg:right-10 lg:top-[676px] lg:mt-0 lg:py-2" aria-hidden="true">
-            <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
-              <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉&nbsp;</span>
-              <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉&nbsp;</span>
+          <div class="process-step__ticker relative mt-4 bg-ink py-2.5 lg:absolute lg:left-10 lg:right-10 lg:top-[676px] lg:mt-0 lg:py-2" aria-hidden="true">
+            <div class="ticker-fade overflow-hidden">
+              <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
+                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉&nbsp;</span>
+                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉&nbsp;</span>
+              </div>
             </div>
           </div>
 
-          <div class="process-step__text mt-8 flex flex-col gap-5 lg:absolute lg:left-[144px] lg:top-[724px] lg:mt-0 lg:flex-row lg:items-start lg:gap-10">
-            <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:flex-[0_0_440px] lg:text-[48px] lg:leading-none">Assess</h2>
+          <div class="process-step__text mt-8 flex flex-col gap-5 lg:absolute lg:left-[144px] lg:right-10 lg:top-[724px] lg:mt-0 lg:grid lg:grid-cols-[max-content_minmax(0,500px)] lg:items-start lg:gap-x-10 lg:gap-y-6">
+            <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:text-[48px] lg:leading-none">Assess</h2>
             <p class="process-copy max-w-[500px] text-sm font-light leading-[18px] tracking-[0.14px]">We pressure-test the requirement before we touch CAD. What it must do, where it will live, how it can fail.</p>
-          </div>
-
-          <div class="process-step__chips relative mt-6 flex flex-wrap gap-x-8 gap-y-3 font-display text-sm uppercase leading-4 text-ink lg:absolute lg:left-[624px] lg:top-[796px] lg:mt-0 lg:gap-8" aria-hidden="true">
-            <span>Brief</span><span>Constraints</span><span>Targets</span>
+            <div class="process-step__chips flex flex-wrap gap-x-8 gap-y-3 font-display text-sm uppercase leading-4 text-ink lg:col-start-2 lg:row-start-2 lg:gap-8" aria-hidden="true">
+              <span>Brief</span><span>Constraints</span><span>Targets</span>
+            </div>
           </div>
         </article>
 
         <!-- Phase 2: ink panel holding the photo, ticker, heading, copy and
              chips, so the step reads as a solid block, not loose page content. -->
-        <article class="process-step process-step--2 relative border-t border-hair-soft pt-16 pb-16 md:pt-24 md:pb-24 lg:h-[1000px] lg:border-t-0 lg:pt-0 lg:pb-0">
+        <article class="process-step process-step--2 relative border-t border-hair-soft pt-16 pb-16 md:pt-24 md:pb-24 lg:h-[760px] lg:border-t-0 lg:pt-0 lg:pb-0">
           <div class="process-step__panel bg-ink p-5 text-paper md:p-8 lg:absolute lg:left-10 lg:top-1/2 lg:w-[680px] lg:-translate-y-1/2 lg:p-10">
             <figure class="process-step__media relative h-[200px] w-full overflow-hidden md:h-[260px] lg:h-[320px]">
               <img class="h-full w-full object-cover object-[50%_40%]" src="assets/media/process-engineer.png" alt="Electronics board close-up with connectors" loading="lazy">
               <span class="process-step__reveal absolute inset-0 bg-ink animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
             </figure>
 
-            <div class="process-step__ticker relative mt-6 overflow-hidden" aria-hidden="true">
-              <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
-                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉&nbsp;</span>
-                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉&nbsp;</span>
+            <div class="process-step__ticker relative mt-6" aria-hidden="true">
+              <div class="ticker-fade overflow-hidden">
+                <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
+                  <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉&nbsp;</span>
+                  <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉&nbsp;</span>
+                </div>
               </div>
             </div>
 
@@ -292,10 +295,12 @@
             <span class="process-step__reveal absolute inset-0 bg-brand animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
           </figure>
 
-          <div class="process-step__ticker process-step__ticker--ink relative z-10 mt-6 overflow-hidden lg:absolute lg:left-[calc(44%+80px)] lg:right-10 lg:top-[440px] lg:mt-0" aria-hidden="true">
-            <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
-              <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-ink">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉&nbsp;</span>
-              <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-ink">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉&nbsp;</span>
+          <div class="process-step__ticker process-step__ticker--ink relative z-10 mt-6 lg:absolute lg:left-[calc(44%+80px)] lg:right-10 lg:top-[440px] lg:mt-0" aria-hidden="true">
+            <div class="ticker-fade overflow-hidden">
+              <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
+                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-ink">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉&nbsp;</span>
+                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-ink">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉&nbsp;</span>
+              </div>
             </div>
           </div>
 

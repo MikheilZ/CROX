@@ -4,8 +4,9 @@
      1. @font-face (self-hosted fonts)
      2. global niceties (selection, focus ring, smooth scroll)
      3. the scroll-driven .reveal (view() timelines)
-     4. the Safari fit-text gates (see the comments per gate)
-     5. reduced-motion collapse
+     4. edge-faded marquee tracks
+     5. the Safari fit-text gates (see the comments per gate)
+     6. reduced-motion collapse
    Everything else on the pages is Tailwind utilities, configured per page
    in the inline <style type="text/tailwindcss"> @theme block.
 
@@ -157,6 +158,15 @@ body:has(.nav-toggle:checked) {
     animation-timeline: view();
     animation-range: entry 0% cover 45%;
   }
+}
+
+/* ------------------------------------------------------------ marquees --- */
+/* Fade the clipping edges of a marquee track. The mask sits on an inner
+   wrapper, not the ticker shell, so a solid ink bar keeps crisp edges while
+   only the moving type dissolves into whatever is behind it. */
+.ticker-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
 }
 
 /* ----------------------------------------------- Safari fit-text gates --- */
