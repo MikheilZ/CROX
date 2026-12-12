@@ -9,20 +9,19 @@
   <link rel="preload" href="assets/fonts/KwK0fH9Qx1gAi2nY6HV637MnF0.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/soAoqUg4XLlllNDBOZtgbSkDFLM.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Geist-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Tailwind v4 browser build + the site's shared theme; tw-shared.css
-       carries the fonts, scroll reveals and Safari fit-text gates. -->
+  <!-- Tailwind v4 browser build: compiles this page's utility classes at
+       runtime, and is the only script the site loads. The @theme block
+       holds the design tokens: breakpoints, palette, fonts, easing and
+       the animations this page uses (Tailwind only emits what is used). -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme {
-      /* The site's only three media queries: 500 / 720 / 1080.
-         base = phone (500-719), md: = tablet (720-1079), lg: = desktop
-         (>= 1080). Widths below 500 are unsupported — the body locks
-         at 500px and scrolls horizontally instead of reflowing. */
-      --breakpoint-sm: 500px;
+      /* Breakpoints: base = phone (below 720px), md: = tablet (720-1079px),
+         lg: = desktop (1080px and up). */
       --breakpoint-md: 720px;
       --breakpoint-lg: 1080px;
 
-      /* The measured palette. */
+      /* Palette. */
       --color-ink: #1a1b1c;
       --color-brand: #ff5f14;
       --color-paper: #e3e7eb;
@@ -34,42 +33,42 @@
       --font-display: "Apfel Grotezk", "Helvetica Neue", Arial, sans-serif;
       --font-body: Geist, "Helvetica Neue", Arial, sans-serif;
 
-      /* The site's easing curves. */
+      /* Easing curves. */
       --ease-crox: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-crox-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-      /* Shared motion vocabulary, picked with animate-* utilities. */
-      --animate-reveal-up: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-      --animate-title-in: title-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-      --animate-rise: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      /* Motion, picked with animate-* utilities. */
       --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-      --animate-row-in: row-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-      --animate-card-in: card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      /* Ticker tracks: two copies of the content slide by half their width. */
       --animate-marquee: marquee 42s linear infinite;
+      /* Scroll-linked: the progress bar and photo covers attach their
+         [animation-timeline:...] inline. */
       --animate-track-fill: track-fill 1s linear both;
       --animate-reveal-cover: reveal-cover 1s linear both;
 
-      @keyframes reveal-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes title-in { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes row-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes card-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes marquee { to { transform: translateX(-50%); } }
       @keyframes track-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       @keyframes reveal-cover { from { transform: translateY(0); } to { transform: translateY(-101%); } }
     }
   </style>
+  <!-- What utilities can't express: self-hosted fonts, scroll reveals,
+       the menu's hamburger-to-X, form states and the Safari fit-text
+       gates. -->
   <link rel="stylesheet" href="css/tw-shared.css">
 </head>
 <body id="top" class="page-process bg-ink pt-14 font-body text-sm font-light leading-[18px] tracking-[0.01em] text-ink antialiased">
 
+  <!-- Skip link: parked off-screen, slides in on keyboard focus only. -->
   <a class="skip-link fixed left-2 top-2 z-[999] -translate-y-[200%] bg-brand px-[18px] py-3 font-display text-sm uppercase text-ink opacity-0 pointer-events-none transition duration-300 ease-crox focus:translate-y-0 focus:opacity-100 focus:pointer-events-auto" href="#main">Skip to content</a>
 
+  <!-- CSS-only mobile menu: this hidden checkbox is the peer that opens
+       the overlay panel below; tw-shared.css turns the bars into an X. -->
   <input class="nav-toggle peer absolute h-px w-px opacity-0 pointer-events-none" type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
 
   <!-- ======================================================================
-       SHARED HEADER — Process is the current page in both navigations.
+       SHARED HEADER: fixed bar inside a 4px ink frame (3px on phone).
+       Process is marked current via aria-current.
        ====================================================================== -->
   <header class="site-header fixed inset-x-0 top-0 z-[120] flex h-14 border-[3px] border-ink bg-paper md:h-16 md:border-4">
     <a class="brand group flex min-w-0 flex-1 items-center px-4 font-display text-2xl font-medium leading-none tracking-[-0.01em] md:px-6 md:text-[28px] lg:border-r-2 lg:border-ink" href="index.html" aria-label="CROX — home"><span class="inline-block transition-transform duration-300 ease-crox group-hover:translate-x-1">CROX</span></a>
@@ -93,6 +92,7 @@
     </label>
   </header>
 
+  <!-- Mobile menu: fades in when the checkbox is checked; Process is orange via aria-current. -->
   <div class="mobile-panel fixed bottom-0 left-0 right-0 top-14 z-[110] flex flex-col overflow-y-auto bg-ink p-6 pb-7 pt-8 text-paper opacity-0 invisible transition duration-[400ms] ease-crox -translate-y-3 peer-checked:visible peer-checked:translate-y-0 peer-checked:opacity-100 md:top-16">
     <nav class="mobile-panel__nav flex flex-col" aria-label="Mobile">
       <a class="flex items-baseline justify-between border-b border-hair-light py-3.5 font-display text-[clamp(32px,7vw,48px)] font-medium uppercase leading-none tracking-[-0.01em] transition-[color,padding-left] duration-300 ease-crox hover:pl-2 hover:text-brand aria-[current=page]:text-brand" href="work.html">Work <span class="font-body text-xs font-light tracking-[0.06em] text-brand">01</span></a>
@@ -225,99 +225,105 @@
     </section>
 
     <!-- ============================================================== STORY
-         Three stacked desktop zones (860 / 760 / 1000px), cleanly stacked
-         below 1080px. Each phase stays strictly inside its own zone so
-         nothing bleeds into the next step or collides across columns. -->
-    <section class="process-story bg-ink p-1" aria-label="The three phases">
-      <div class="process-story__inner bg-paper px-5 py-12 md:px-10 md:py-20 lg:min-h-[2620px] lg:px-20 lg:py-0">
-
-        <!-- Phase 1: full-width photo with an ink ticker bar directly beneath,
-             heading + copy in a two-column grid, chips under the copy. -->
-        <article class="process-step process-step--1 relative pb-16 md:pb-24 lg:h-[860px] lg:pb-0">
-          <figure class="process-step__media relative h-[200px] w-full overflow-hidden md:h-[300px] lg:absolute lg:left-10 lg:top-[100px] lg:h-[560px] lg:w-[calc(100%-80px)]">
-            <img class="h-full w-full object-cover object-[50%_40%] lg:object-center" src="assets/media/process-assess.jpg" alt="Close-up of a turbine fan with machined metal blades" loading="lazy">
+         The three phases as one repeating card on the 4px ink grid: a
+         full-width split row, photo on one side and the text cell on the
+         other, alternating sides (left / right / left). Each text cell
+         carries the phase number, a ticker, heading, copy and chips; the
+         cell colour steps paper -> ink -> orange. Below 1080px each card
+         stacks: photo on top, text below. -->
+    <section class="process-story flex flex-col gap-1" aria-label="The three phases">
+        <article class="process-step process-step--1 grid grid-cols-1 gap-1 lg:min-h-[560px] lg:grid-cols-2" aria-labelledby="step-1-title">
+          <figure class="process-step__media relative h-[240px] overflow-hidden bg-ink md:h-[360px] lg:h-auto ">
+            <img class="absolute inset-0 h-full w-full object-cover object-[50%_40%]" src="assets/media/process-assess.jpg" alt="Close-up of a turbine fan with machined metal blades" loading="lazy">
             <span class="process-step__reveal absolute inset-0 bg-paper animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
           </figure>
 
-          <div class="process-step__ticker relative mt-4 bg-ink py-2.5 lg:absolute lg:left-10 lg:right-10 lg:top-[676px] lg:mt-0 lg:py-2" aria-hidden="true">
-            <div class="ticker-fade overflow-hidden">
-              <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
-                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉&nbsp;</span>
-                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉&nbsp;</span>
+          <div class="process-step__body flex flex-col justify-between gap-12 bg-paper p-5 text-ink md:p-10">
+            <div class="flex flex-col gap-6">
+              <div class="process-step__meta flex justify-between gap-5 font-display text-sm uppercase leading-4">
+                <span>Phase 01</span><span>01 / 03</span>
               </div>
-            </div>
-          </div>
-
-          <div class="process-step__text mt-8 flex flex-col gap-5 lg:absolute lg:left-[144px] lg:right-10 lg:top-[724px] lg:mt-0 lg:grid lg:grid-cols-[max-content_minmax(0,500px)] lg:items-start lg:gap-x-10 lg:gap-y-6">
-            <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:text-[48px] lg:leading-none">Assess</h2>
-            <p class="process-copy max-w-[500px] text-sm font-light leading-[18px] tracking-[0.14px]">We pressure-test the requirement before we touch CAD. What it must do, where it will live, how it can fail.</p>
-            <div class="process-step__chips flex flex-wrap gap-x-8 gap-y-3 font-display text-sm uppercase leading-4 text-ink lg:col-start-2 lg:row-start-2 lg:gap-8" aria-hidden="true">
-              <span>Brief</span><span>Constraints</span><span>Targets</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Phase 2: ink panel holding the photo, ticker, heading, copy and
-             chips, so the step reads as a solid block, not loose page content. -->
-        <article class="process-step process-step--2 relative border-t border-hair-soft pt-16 pb-16 md:pt-24 md:pb-24 lg:h-[760px] lg:border-t-0 lg:pt-0 lg:pb-0">
-          <div class="process-step__panel bg-ink p-5 text-paper md:p-8 lg:absolute lg:left-10 lg:top-1/2 lg:w-[680px] lg:-translate-y-1/2 lg:p-10">
-            <figure class="process-step__media relative h-[200px] w-full overflow-hidden md:h-[260px] lg:h-[320px]">
-              <img class="h-full w-full object-cover object-[50%_40%]" src="assets/media/process-engineer.png" alt="Electronics board close-up with connectors" loading="lazy">
-              <span class="process-step__reveal absolute inset-0 bg-ink animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
-            </figure>
-
-            <div class="process-step__ticker relative mt-6" aria-hidden="true">
-              <div class="ticker-fade overflow-hidden">
-                <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
-                  <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉&nbsp;</span>
-                  <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-paper">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉&nbsp;</span>
+              <div class="process-step__ticker border-y border-current/25 py-2.5" aria-hidden="true">
+                <div class="ticker-fade overflow-hidden">
+                  <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
+                    <span class="font-display text-sm uppercase leading-4 whitespace-nowrap">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉ &nbsp;</span>
+                    <span class="font-display text-sm uppercase leading-4 whitespace-nowrap">Scope ◉ Requirements ◉ Feasibility ◉ Scope ◉ Requirements ◉ Feasibility ◉ &nbsp;</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="process-step__text mt-6 flex flex-col gap-5">
-              <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:text-[48px] lg:leading-none">Engineer</h2>
-              <p class="process-copy max-w-[500px] text-sm font-light leading-[18px] tracking-[0.14px]">We design the whole system at once. Structure, motion, electronics and firmware are one decision set, not four hand-offs.</p>
-            </div>
-
-            <div class="process-step__chips mt-8 flex flex-wrap gap-x-8 gap-y-3 font-display text-sm uppercase leading-4 text-paper" aria-hidden="true">
-              <span>CAD</span><span>Schematic</span><span>Motion</span><span>Integration</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Phase 3: tall photo on the left (44% width), vertically centred in
-             the orange slab behind it, with ticker + heading + copy + white
-             pills positioned cleanly to the right at every desktop width. -->
-        <article class="process-step process-step--3 relative p-6 md:p-10 lg:h-[1000px] lg:p-0 before:pointer-events-none before:absolute before:inset-0 before:content-[''] before:bg-brand lg:before:bottom-[100px] lg:before:top-[100px]">
-          <figure class="process-step__media relative z-10 h-[240px] w-full overflow-hidden md:h-[360px] lg:absolute lg:left-10 lg:top-[140px] lg:h-[720px] lg:w-[44%]">
-            <img class="h-full w-full object-cover object-[50%_40%]" src="assets/media/process-prove.png" alt="Robotic arm in the validation lab" loading="lazy">
-            <span class="process-step__reveal absolute inset-0 bg-brand animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
-          </figure>
-
-          <div class="process-step__ticker process-step__ticker--ink relative z-10 mt-6 lg:absolute lg:left-[calc(44%+80px)] lg:right-10 lg:top-[440px] lg:mt-0" aria-hidden="true">
-            <div class="ticker-fade overflow-hidden">
-              <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
-                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-ink">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉&nbsp;</span>
-                <span class="font-display text-sm uppercase leading-4 whitespace-nowrap text-ink">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉&nbsp;</span>
+            <div class="process-step__text flex flex-col gap-5">
+              <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:text-[48px] lg:leading-none" id="step-1-title">Assess</h2>
+              <p class="process-copy max-w-[500px] text-sm font-light leading-[18px] tracking-[0.14px]">We pressure-test the requirement before we touch CAD. What it must do, where it will live, how it can fail.</p>
+              <div class="process-step__chips mt-3 flex flex-wrap gap-2 font-display text-sm uppercase leading-4" aria-hidden="true">
+                <span class="border border-current px-4 py-2.5">Brief</span><span class="border border-current px-4 py-2.5">Constraints</span><span class="border border-current px-4 py-2.5">Targets</span>
               </div>
             </div>
           </div>
+        </article>
 
-          <div class="process-step__text relative z-10 mt-6 flex flex-col gap-5 lg:absolute lg:left-[calc(44%+80px)] lg:right-10 lg:top-[480px] lg:mt-0">
-            <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:text-[48px] lg:leading-none">Prove</h2>
-            <p class="process-copy max-w-[500px] text-sm font-normal leading-[19px] tracking-[0.01em] text-ink">We build it for real and try to break it. Rapid prototypes and a validation lab, run against the numbers we promised.</p>
-          </div>
+        <article class="process-step process-step--2 grid grid-cols-1 gap-1 lg:min-h-[560px] lg:grid-cols-2" aria-labelledby="step-2-title">
+          <figure class="process-step__media relative h-[240px] overflow-hidden bg-ink md:h-[360px] lg:h-auto lg:order-2">
+            <img class="absolute inset-0 h-full w-full object-cover object-[50%_40%]" src="assets/media/process-engineer.png" alt="Electronics board close-up with connectors" loading="lazy">
+            <span class="process-step__reveal absolute inset-0 bg-ink animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
+          </figure>
 
-          <div class="process-step__chips relative z-10 mt-8 flex flex-wrap gap-3 font-display text-sm uppercase leading-4 text-ink lg:absolute lg:left-[calc(44%+80px)] lg:right-10 lg:top-[628px] lg:mt-0" aria-hidden="true">
-            <span class="bg-white px-4 py-2.5 lg:px-5 lg:py-3">Build</span>
-            <span class="bg-white px-4 py-2.5 lg:px-5 lg:py-3">Test</span>
-            <span class="bg-white px-4 py-2.5 lg:px-5 lg:py-3">Stress</span>
-            <span class="bg-white px-4 py-2.5 lg:px-5 lg:py-3">Iterate</span>
-            <span class="bg-white px-4 py-2.5 lg:px-5 lg:py-3">Sign-off</span>
+          <div class="process-step__body flex flex-col justify-between gap-12 bg-ink p-5 text-paper md:p-10">
+            <div class="flex flex-col gap-6">
+              <div class="process-step__meta flex justify-between gap-5 font-display text-sm uppercase leading-4">
+                <span>Phase 02</span><span>02 / 03</span>
+              </div>
+              <div class="process-step__ticker border-y border-current/25 py-2.5" aria-hidden="true">
+                <div class="ticker-fade overflow-hidden">
+                  <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
+                    <span class="font-display text-sm uppercase leading-4 whitespace-nowrap">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉ &nbsp;</span>
+                    <span class="font-display text-sm uppercase leading-4 whitespace-nowrap">Mechanical ◉ Electronics ◉ Firmware ◉ Mechanical ◉ Electronics ◉ Firmware ◉ &nbsp;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step__text flex flex-col gap-5">
+              <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:text-[48px] lg:leading-none" id="step-2-title">Engineer</h2>
+              <p class="process-copy max-w-[500px] text-sm font-light leading-[18px] tracking-[0.14px]">We design the whole system at once. Structure, motion, electronics and firmware are one decision set, not four hand-offs.</p>
+              <div class="process-step__chips mt-3 flex flex-wrap gap-2 font-display text-sm uppercase leading-4" aria-hidden="true">
+                <span class="border border-current px-4 py-2.5">CAD</span><span class="border border-current px-4 py-2.5">Schematic</span><span class="border border-current px-4 py-2.5">Motion</span><span class="border border-current px-4 py-2.5">Integration</span>
+              </div>
+            </div>
           </div>
         </article>
-      </div>
+
+        <article class="process-step process-step--3 grid grid-cols-1 gap-1 lg:min-h-[560px] lg:grid-cols-2" aria-labelledby="step-3-title">
+          <figure class="process-step__media relative h-[240px] overflow-hidden bg-ink md:h-[360px] lg:h-auto ">
+            <img class="absolute inset-0 h-full w-full object-cover object-[50%_40%]" src="assets/media/process-prove.png" alt="Robotic arm in the validation lab" loading="lazy">
+            <span class="process-step__reveal absolute inset-0 bg-brand animate-reveal-cover [animation-timeline:view()] [animation-range:entry_10%_entry_55%]" aria-hidden="true"></span>
+          </figure>
+
+          <div class="process-step__body flex flex-col justify-between gap-12 bg-brand p-5 text-ink md:p-10">
+            <div class="flex flex-col gap-6">
+              <div class="process-step__meta flex justify-between gap-5 font-display text-sm uppercase leading-4">
+                <span>Phase 03</span><span>03 / 03</span>
+              </div>
+              <div class="process-step__ticker border-y border-current/25 py-2.5" aria-hidden="true">
+                <div class="ticker-fade overflow-hidden">
+                  <div class="process-step__ticker-track flex w-max animate-marquee [animation-duration:28s]">
+                    <span class="font-display text-sm uppercase leading-4 whitespace-nowrap">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉ &nbsp;</span>
+                    <span class="font-display text-sm uppercase leading-4 whitespace-nowrap">Prototype ◉ Test ◉ Validate ◉ Prototype ◉ Test ◉ Validate ◉ &nbsp;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step__text flex flex-col gap-5">
+              <h2 class="font-display text-[32px] font-medium uppercase leading-8 md:text-[38px] md:leading-[38px] lg:text-[48px] lg:leading-none" id="step-3-title">Prove</h2>
+              <p class="process-copy max-w-[500px] text-sm font-light leading-[18px] tracking-[0.14px]">We build it for real and try to break it. Rapid prototypes and a validation lab, run against the numbers we promised.</p>
+              <div class="process-step__chips mt-3 flex flex-wrap gap-2 font-display text-sm uppercase leading-4" aria-hidden="true">
+                <span class="border border-current px-4 py-2.5">Build</span><span class="border border-current px-4 py-2.5">Test</span><span class="border border-current px-4 py-2.5">Stress</span><span class="border border-current px-4 py-2.5">Iterate</span><span class="border border-current px-4 py-2.5">Sign-off</span>
+              </div>
+            </div>
+          </div>
+        </article>
     </section>
 
     <!-- =============================================================== GATES -->
@@ -444,7 +450,8 @@
     </section>
   </main>
 
-  <!-- ==================================================================== -->
+  <!-- ==================================================================== FOOTER
+       Same on every page: CTA, links and contact grid, giant wordmark, legal. -->
   <footer class="site-footer relative border-x-[3px] border-b-[3px] border-ink bg-ink text-paper md:border-x-4 md:border-b-4">
     <div class="footer-top grid min-h-[400px] grid-cols-1 gap-1 md:grid-cols-2 lg:grid-cols-[minmax(0,600fr)_minmax(0,372fr)_minmax(0,452fr)]">
       <div class="footer-cta border-hair-light p-6 pb-10 pt-8 max-md:border-b md:p-8 lg:p-10">

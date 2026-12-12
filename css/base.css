@@ -1,5 +1,7 @@
 /* ==========================================================================
-   CROX — base tokens, fonts, header, shared primitives
+   CROX — base tokens, fonts, header, footer and shared primitives for the
+   home page (index.html). The other pages get the same look from Tailwind
+   utilities + tw-shared.css.
    ========================================================================== */
 
 @font-face {
@@ -33,9 +35,7 @@
   --ink: #1a1b1c;
   --orange: #ff5f14;
   --white: #ffffff;
-  --muted: #6d7175;
 
-  --hair: rgba(26, 27, 28, 0.22);
   --hair-soft: rgba(26, 27, 28, 0.12);
   --hair-light: rgba(227, 231, 235, 0.24);
 
@@ -75,10 +75,6 @@ body {
   letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-body.nav-open {
-  overflow: hidden;
 }
 
 main {
@@ -187,20 +183,6 @@ label {
   letter-spacing: 0.012em;
 }
 
-.display {
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-}
-
-.section-frame {
-  border-right: var(--border) solid var(--ink);
-  border-bottom: var(--border) solid var(--ink);
-  border-left: var(--border) solid var(--ink);
-}
-
 /* --------------------------------------------------------------- button -- */
 
 .btn {
@@ -274,23 +256,6 @@ label {
 }
 
 .btn--dark:hover::before {
-  transform: scaleY(1);
-}
-
-.btn--light {
-  background: var(--bg);
-  color: var(--ink);
-}
-
-.btn--light::before {
-  background: var(--orange);
-}
-
-.btn--light:hover {
-  color: var(--ink);
-}
-
-.btn--light:hover::before {
   transform: scaleY(1);
 }
 
@@ -372,16 +337,6 @@ label {
 }
 
 .site-nav a:hover::after {
-  transform: scaleX(1);
-}
-
-/* Current page state shared by every inner page */
-.site-nav a[aria-current="page"] {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.site-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
@@ -522,10 +477,6 @@ label {
   padding-left: 8px;
 }
 
-.mobile-panel__nav a[aria-current="page"] {
-  color: var(--orange);
-}
-
 .mobile-panel__foot {
   display: flex;
   flex-wrap: wrap;
@@ -576,34 +527,6 @@ label {
 @keyframes marquee {
   to {
     transform: translateX(-50%);
-  }
-}
-
-/* --------------------------------------------------------------- reveal -- */
-
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: reveal-up both;
-    animation-timeline: view();
-    animation-range: entry 6% cover 30%;
-  }
-
-  .reveal-slow {
-    animation: reveal-up both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 45%;
-  }
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -913,11 +836,5 @@ label {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  .reveal,
-  .reveal-slow {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

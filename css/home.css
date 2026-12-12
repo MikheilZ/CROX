@@ -1,5 +1,6 @@
 /* ==========================================================================
-   CROX — home page
+   CROX — home page (index.html only, loaded after base.css).
+   The home page is plain CSS; every other page uses Tailwind + tw-shared.css.
    ========================================================================== */
 
 /* ================================================================= HERO == */
@@ -136,10 +137,9 @@
 .hero__title {
   margin: 0;
   font-family: var(--font-display);
-  /* Framer's fit-text fills the column edge to edge and re-measures at
-     runtime; a static vw value can't; so the min() caps it at ~98% of the
-     widest line's advance (6.23em at this size, column = 100vw - 88px).
-     At large widths 14.8vw still wins, exactly as before. */
+  /* Fit-text without JavaScript: the title should span its column edge to
+     edge, so min() caps it at ~98% of the widest line's advance (6.23em,
+     column = 100vw - 88px). At large widths 14.8vw wins. */
   font-size: clamp(64px, min(14.8vw, calc((100vw - 88px) * 0.1582)), 340px);
   font-weight: 500;
   line-height: 1;
@@ -266,11 +266,6 @@
 
 /* hero art motion */
 
-.wire-grid-line {
-  stroke: rgba(227, 231, 235, 0.12);
-  stroke-width: 1;
-}
-
 .wire-faint {
   fill: none;
   stroke: rgba(227, 231, 235, 0.3);
@@ -306,11 +301,6 @@
 .wire-object {
   transform-origin: 360px 160px;
   animation: wire-float 18s var(--ease-in-out) infinite alternate;
-}
-
-.wire-object--inner {
-  animation-duration: 13s;
-  animation-direction: alternate-reverse;
 }
 
 .wire-scan {
@@ -1489,17 +1479,9 @@ body:has(.nav-toggle:checked) {
   letter-spacing: 0.012em;
 }
 
-.infra-card--plain h3 {
-  margin-top: 0;
-}
-
 .infra-art-spin {
   transform-origin: 85px 85px;
   animation: slow-spin 60s linear infinite;
-}
-
-.infra-art-pulse {
-  animation: art-pulse 6s var(--ease-in-out) infinite;
 }
 
 .infra-art-draw {
@@ -1584,11 +1566,6 @@ body:has(.nav-toggle:checked) {
   width: min(636px, 100%);
   height: 640px;
   margin-right: auto;
-}
-
-.process-card--orange {
-  background: var(--orange);
-  color: var(--ink);
 }
 
 .process-card__media {
@@ -1687,10 +1664,6 @@ body:has(.nav-toggle:checked) {
   background: var(--orange);
 }
 
-.process-card--orange .process-tab::before {
-  background: var(--ink);
-}
-
 .process-card__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1762,11 +1735,6 @@ body:has(.nav-toggle:checked) {
 .chip:hover {
   background: var(--ink);
   color: var(--bg);
-}
-
-.process-card--orange .chip:hover {
-  background: var(--ink);
-  color: var(--orange);
 }
 
 .process__more {
@@ -1924,15 +1892,6 @@ body:has(.nav-toggle:checked) {
   white-space: nowrap;
 }
 
-/* ================================================================ MISC == */
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
 /* ============================================================= KEYFRAMES == */
 
 @keyframes grid-drift {
@@ -2075,19 +2034,6 @@ body:has(.nav-toggle:checked) {
 @keyframes slow-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes art-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-
-  50% {
-    transform: scale(1.04);
-    opacity: 1;
   }
 }
 
@@ -2725,9 +2671,9 @@ body:has(.nav-toggle:checked) {
 
   .philosophy__grid {
     grid-template-columns: 1fr;
-    /* phone: lead + the two cards only, as on the original (178/300/300).
-       The decorative cells are a desktop/tablet checkerboard flourish;
-       stacked here they were two blank white boxes. */
+    /* Phone: the lead + the two cards only. The decorative cells are a
+       desktop/tablet checkerboard flourish; stacked, they would just be
+       two blank white boxes. */
     grid-template-rows: auto 280px 280px;
   }
 
@@ -2908,11 +2854,11 @@ body:has(.nav-toggle:checked) {
 
 
 
-/* Safari/WebKit gate, same reasoning as the other pages: on this Mac, Safari
-   falls back to Helvetica where the hero's widest line runs 8-12% wider than
-   Apfel depending on the zone. The three zones below mirror the base rules
-   with every term scaled to the measured fallback advance (0.889 desktop,
-   0.911 tablet, 0.882 phone). Every other browser keeps the values above. */
+/* Safari/WebKit gate (same reasoning as in tw-shared.css): when Safari falls
+   back to Helvetica, the hero's widest line runs 8-12% wider than Apfel
+   depending on the zone. The three zones below mirror the base rules with
+   every term scaled to the fallback's advance (0.889 desktop, 0.911 tablet,
+   0.882 phone). Every other browser keeps the values above. */
 @supports (hanging-punctuation: none) {
   .hero__title {
     font-size: clamp(64px, min(13.16vw, calc((100vw - 88px) * 0.1407)), 340px);

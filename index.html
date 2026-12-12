@@ -14,8 +14,11 @@
 </head>
 <body id="top">
 
+  <!-- Skip link: parked off-screen, slides in on keyboard focus only. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- CSS-only mobile menu: this hidden checkbox drives the hamburger
+       and the overlay panel below (see base.css). -->
   <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
 
   <header class="site-header">
@@ -571,7 +574,7 @@
         <article class="infra-card">
           <div class="infra-card__art" aria-hidden="true">
             <svg viewBox="0 0 170 170">
-              <g class="infra-art-spin" style="transform-origin:85px 85px">
+              <g class="infra-art-spin">
                 <circle cx="85" cy="85" r="52" fill="none" stroke="currentColor" stroke-width="0.75"/>
                 <ellipse cx="85" cy="85" rx="52" ry="18" fill="none" stroke="currentColor" stroke-width="0.65"/>
                 <ellipse cx="85" cy="85" rx="52" ry="36" fill="none" stroke="currentColor" stroke-width="0.55"/>
@@ -827,7 +830,9 @@
     </div>
   </footer>
 
-  <!-- ======================================================= REEL MODAL -->
+  <!-- ======================================================= REEL MODAL
+       CSS-only: opens when the URL hash is #reel (:target), closes by
+       linking back to #showreel. -->
   <div class="reel-modal" id="reel" role="dialog" aria-modal="true" aria-label="CROX showreel">
     <div class="reel-modal__frame">
       <a class="reel-modal__close" href="#showreel" aria-label="Close showreel">×</a>

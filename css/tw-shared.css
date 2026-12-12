@@ -1,14 +1,17 @@
 /* ==========================================================================
    CROX — the small residue Tailwind utilities cannot express.
-   Linked by every page alongside the Tailwind v4 browser build:
-     1. @font-face (self-hosted fonts)
-     2. global niceties (selection, focus ring, smooth scroll)
-     3. the scroll-driven .reveal (view() timelines)
-     4. edge-faded marquee tracks
-     5. the Safari fit-text gates (see the comments per gate)
-     6. reduced-motion collapse
-   Everything else on the pages is Tailwind utilities, configured per page
-   in the inline <style type="text/tailwindcss"> @theme block.
+   Linked by every page except the home page (which uses base.css +
+   home.css), alongside the Tailwind v4 browser build:
+     1. @font-face (self-hosted fonts) and the .font-mono accent
+     2. global niceties (selection, focus ring, smooth scroll), the mobile
+        menu's scroll lock and hamburger-to-X
+     3. contact-form validation states
+     4. the scroll-driven .reveal (view() timelines)
+     5. edge-faded marquee tracks
+     6. the Safari fit-text gates (see the comments per gate)
+     7. reduced-motion collapse
+   Everything else on the pages is Tailwind utilities, configured in each
+   page's inline <style type="text/tailwindcss"> @theme block.
 
    NOTE: the gate selectors carry an `html` prefix on purpose — the browser
    build injects its generated sheet at runtime, so a plain single-class
@@ -66,7 +69,7 @@
 }
 
 .font-mono:hover {
-  color: var(--orange, #ff5f14);
+  color: #ff5f14;
   letter-spacing: 0.12em;
 }
 
@@ -91,7 +94,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Orange text selection, as on the original. */
+/* Orange text selection. */
 ::selection {
   background: #ff5f14;
   color: #1a1b1c;
@@ -108,8 +111,8 @@ body:has(.nav-toggle:checked) {
   overflow: hidden;
 }
 
-/* Hamburger bars -> X: Tailwind's peer-checked only reaches direct
-   siblings, and the bars sit inside the header, a sibling of the checkbox.
+/* Hamburger bars -> X: Tailwind's peer-checked: only reaches siblings of
+   the checkbox, and the bars sit one level deeper, inside the header.
    These two structural rules cover that last step. */
 .nav-toggle:checked ~ .site-header .menu-btn span:first-child {
   transform: translateY(0) rotate(45deg);
@@ -126,10 +129,10 @@ body:has(.nav-toggle:checked) {
    turns brand, and its inline hint appears. The browser's own bubble
    still shows on submit because the form has no novalidate. */
 .form-field :user-invalid {
-  border-color: var(--orange, #ff5f14);
+  border-color: #ff5f14;
 }
 .form-field:has(:user-invalid) .form-label {
-  color: var(--orange, #ff5f14);
+  color: #ff5f14;
 }
 .form-field:has(:user-invalid) .form-error {
   display: block;
@@ -152,12 +155,6 @@ body:has(.nav-toggle:checked) {
     animation-timeline: view();
     animation-range: entry 6% cover 30%;
   }
-
-  .reveal-slow {
-    animation: reveal-up both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 45%;
-  }
 }
 
 /* ------------------------------------------------------------ marquees --- */
@@ -170,33 +167,19 @@ body:has(.nav-toggle:checked) {
 }
 
 /* ----------------------------------------------- Safari fit-text gates --- */
-/* NOTE: the flip points are the site's three media queries —
-   1080 desktop / 720 tablet / 500-phone floor (719 = the tablet query's
-   "below" edge inside a max-width gate).
+/* The flip points are the site's breakpoints: 1080px desktop and 720px
+   tablet (so 1079 / 719 are the "below" edges inside a max-width gate).
 
-   On this Mac, Safari does not load the webfonts, so the oversized headlines
-   render in Helvetica and run 9-13% wider than Apfel. Framer re-measures its
-   fit-text at runtime; static values need a WebKit-only fallback, and
-   `hanging-punctuation` is a real CSS property only WebKit implements -
-   so this @supports block matches Safari (macOS and iOS) and nothing else. */
+   When Safari falls back to Helvetica instead of the webfont (as it did in
+   testing), the oversized headlines run 9-13% wider than Apfel and overflow.
+   Static fit-text values can't re-measure, so they need a WebKit-only
+   fallback: `hanging-punctuation` is a real CSS property only WebKit
+   implements, so this @supports block matches Safari (macOS and iOS) and
+   nothing else. */
 
 @supports (hanging-punctuation: none) {
-  /* Home hero lines: the fit caps scale to the measured fallback advance. */
-  html .hero__title {
-    font-size: clamp(64px, min(13.16vw, calc((100vw - 88px) * 0.1407)), 340px);
-  }
-
-  @media (max-width: 1079px) {
-    html .hero__title {
-      font-size: min(12.63vw, calc((100vw - 88px) * 0.1402));
-    }
-  }
-
-  @media (max-width: 719px) {
-    html .hero__title {
-      font-size: min(13.94vw, calc((100vw - 54px) * 0.1505));
-    }
-  }
+  /* (The home hero's gate lives in home.css: index.html doesn't load
+     this file.) */
 
   /* Work: "WORK" advances 3.10em in the fallback vs 2.68em in Apfel. */
   html .work-hero__title {
@@ -245,8 +228,7 @@ body:has(.nav-toggle:checked) {
     transition-duration: 0.001ms !important;
   }
 
-  .reveal,
-  .reveal-slow {
+  .reveal {
     opacity: 1 !important;
     transform: none !important;
   }
