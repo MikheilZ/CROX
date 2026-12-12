@@ -552,6 +552,8 @@ body:has(.nav-toggle:checked) {
     rgba(26, 27, 28, 0.09) 0 1px,
     transparent 1px 6px
   );
+  /* One 6px period per tile, so the drift (3 periods) never shows a seam. */
+  background-size: 6px 100%;
   animation: stripe-drift 14s linear infinite;
 }
 
@@ -679,6 +681,11 @@ body:has(.nav-toggle:checked) {
     rgba(26, 27, 28, 0.34) 0 1px,
     transparent 1px 3px
   );
+  /* The image is drawn larger than the tile and starts off its top-left
+     corner, so its repeat edge never shows inside the 180px square while
+     it drifts (see hatch-shift). */
+  background-size: 192px 192px;
+  background-position: -10px -2px;
   animation: hatch-shift 9s linear infinite;
 }
 
@@ -1535,10 +1542,6 @@ body:has(.nav-toggle:checked) {
   border-bottom: 4px solid var(--ink);
 }
 
-.process__step--full {
-  padding: 56px 80px;
-}
-
 .process__step:nth-of-type(2) {
   border-top: 4px solid var(--ink);
 }
@@ -1562,12 +1565,6 @@ body:has(.nav-toggle:checked) {
   height: 650px;
 }
 
-.process-card--narrow {
-  width: min(636px, 100%);
-  height: 640px;
-  margin-right: auto;
-}
-
 .process-card__media {
   position: relative;
   overflow: hidden;
@@ -1581,31 +1578,29 @@ body:has(.nav-toggle:checked) {
   animation: video-drift 32s var(--ease-in-out) infinite alternate;
 }
 
-.process-card--wide .process-card__media,
-.process-card--narrow .process-card__media {
+.process-card--wide .process-card__media {
   height: 272px;
   margin: 40px 40px 0;
 }
 
-.process-card--split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1fr);
-  gap: 73px;
-  padding: 68px 40px;
-}
-
+/* Prove is the third wide card in orange: same footprint and layout as
+   Assess and Engineer, so the three phases read as one set. */
 .process-card--prove {
-  width: 100%;
-  height: min(856px, calc(100svh - 112px));
-  min-height: 620px;
   background: var(--orange);
   color: var(--ink);
 }
 
-.process-card--split .process-card__media {
-  height: 100%;
-  min-height: 0;
-  margin: 0;
+/* The ticker's orange dots would vanish on the orange card. */
+.process-card--prove .process-tab::before {
+  background: var(--ink);
+}
+
+/* Dark text on orange reads thinner than the light-on-dark tickers above,
+   even at the same weight. A hairline stroke in the text colour thickens it
+   just enough to match by eye, without changing the letter widths
+   (the next real weight, 500, is visibly bolder). */
+.process-card--prove .process-tab {
+  -webkit-text-stroke: 0.2px currentColor;
 }
 
 .process-card__content {
@@ -1616,11 +1611,6 @@ body:has(.nav-toggle:checked) {
   padding: 0 40px 40px;
 }
 
-.process-card--split .process-card__content {
-  padding: 0;
-  justify-content: flex-end;
-}
-
 .process-tabs {
   display: flex;
   align-items: center;
@@ -1628,10 +1618,6 @@ body:has(.nav-toggle:checked) {
   height: 56px;
   overflow: hidden;
   border-bottom: 0;
-}
-
-.process-card--prove .process-tabs {
-  padding-left: 72px;
 }
 
 .process-tabs .marquee {
@@ -1671,26 +1657,6 @@ body:has(.nav-toggle:checked) {
   align-items: end;
   flex: 1;
   padding-top: 28px;
-}
-
-.process-card--narrow .process-card__body {
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-.process-card--prove .process-card__body {
-  flex: 0 0 auto;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  align-items: start;
-}
-
-.process-card--prove .process-card__title {
-  padding-left: 4px;
-}
-
-.process-card--prove .process-card__text {
-  max-width: 467px;
 }
 
 .process-card__title {
@@ -2007,9 +1973,12 @@ body:has(.nav-toggle:checked) {
   }
 }
 
+/* Moves the 45deg stripes across themselves by exactly two 3px periods
+   (4.2426px on each axis = 6px along the stripe normal), so the loop is
+   seamless. */
 @keyframes hatch-shift {
   to {
-    background-position: 6px 6px;
+    background-position: -5.7574px -6.2426px;
   }
 }
 
@@ -2110,24 +2079,8 @@ body:has(.nav-toggle:checked) {
     padding: 40px;
   }
 
-  .process-card--wide,
-  .process-card--narrow {
+  .process-card--wide {
     height: auto;
-  }
-
-  .process-card--split {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    gap: 40px;
-    padding: 40px;
-  }
-
-  .process-card--prove {
-    height: auto;
-    min-height: 0;
-  }
-
-  .process-card--prove .process-tabs {
-    padding-left: 0;
   }
 
   .footer-wordmark span {
@@ -2319,31 +2272,18 @@ body:has(.nav-toggle:checked) {
     border-top: 0;
   }
 
-  .process-card,
-  .process-card--narrow {
+  .process-card {
     width: 100%;
     min-height: 0;
     margin: 0;
   }
 
-  .process-card--wide .process-card__media,
-  .process-card--narrow .process-card__media {
+  .process-card--wide .process-card__media {
     margin: 24px 24px 0;
   }
 
   .process-card__content {
     padding: 0 24px 24px;
-  }
-
-  .process-card--split {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 24px;
-  }
-
-  .process-card--split .process-card__media {
-    height: 300px;
-    min-height: 260px;
   }
 
   .process-card__body {
@@ -2743,15 +2683,6 @@ body:has(.nav-toggle:checked) {
     line-height: 38px;
   }
 
-  .process-card--split {
-    padding: 20px;
-  }
-
-  .process-card--split .process-card__media {
-    height: 220px;
-    min-height: 220px;
-  }
-
   .process-tabs {
     height: 48px;
   }
@@ -2809,7 +2740,8 @@ body:has(.nav-toggle:checked) {
   .intro__hatch {
     width: 100%;
     height: 110px;
-    background-size: 40px 40px, 64px 64px, 90px 90px;
+    /* full width here, so the oversized image grows with it */
+    background-size: calc(100% + 20px) 192px;
   }
 
   .intro__title {

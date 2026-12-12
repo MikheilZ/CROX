@@ -181,18 +181,19 @@
     </div>
 
     <!-- ===================================================== PROJECT GRID
-         714x752 cards: image (3:2) + fixed 220px body + 56px footer, so every
-         card lines up even when a title wraps. -->
+         Cards: image (3:2) + body (at least 220px, grows if a title wraps)
+         + 56px footer. Cards in a row stretch to the same height, so the
+         footers always line up. -->
     <section class="work-grid grid grid-cols-1 gap-1 bg-ink md:grid-cols-2" aria-label="Selected projects">
 
       <article class="work-card group flex flex-col overflow-hidden bg-white text-ink animate-card-in">
          <a class="work-card__media relative block aspect-[714/476] overflow-hidden bg-[#0b0c0d] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-crox group-hover:after:scale-x-100" href="case-study.html" aria-label="Six-Axis Inspection Gantry case study">
           <img class="h-full w-full object-cover transition-[transform,filter] duration-1000 ease-crox group-hover:scale-[1.035] group-hover:contrast-[1.03]" src="assets/media/work-gantry.jpg" alt="Six-axis inspection gantry with two mirrored fixture stations" loading="lazy">
         </a>
-        <div class="work-card__body flex h-[220px] flex-col gap-5 p-10 [&>*]:shrink-0">
+        <div class="work-card__body flex min-h-[220px] flex-1 flex-col gap-5 p-10 [&>*]:shrink-0">
           <div class="work-card__meta flex items-center justify-between gap-6 font-display text-sm uppercase leading-4"><span>Industrial Automation</span><span>2026</span></div>
           <h3 class="work-card__title min-h-8 font-display text-[26px] font-medium uppercase leading-8 tracking-[-0.005em]"><a class="transition-colors duration-300 ease-crox hover:text-brand" href="case-study.html">Six-Axis Inspection Gantry</a></h3>
-          <p class="work-card__summary h-9 max-w-[440px] overflow-clip text-sm font-light leading-[18px] tracking-[0.14px]">A six-axis gantry that inspects cast engine blocks in line, at production speed, to a repeatability of ±8 µm.</p>
+          <p class="work-card__summary line-clamp-2 max-w-[440px] text-sm font-light leading-[18px] tracking-[0.14px]">A six-axis gantry that inspects cast engine blocks in line, at production speed, to a repeatability of ±8 µm.</p>
         </div>
         <div class="work-card__foot flex h-14 items-center justify-between gap-6 border-t border-hair-soft px-10 py-5">
           <a class="inline-flex items-center gap-2 font-display text-sm uppercase leading-4" href="case-study.html">View case study <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-[5px]" aria-hidden="true">→</span></a>
@@ -203,10 +204,10 @@
          <a class="work-card__media relative block aspect-[714/476] overflow-hidden bg-[#0b0c0d] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-crox group-hover:after:scale-x-100" href="case-study-humanoid.html" aria-label="Humanoid Torso Platform case study">
           <img class="h-full w-full object-cover transition-[transform,filter] duration-1000 ease-crox group-hover:scale-[1.035] group-hover:contrast-[1.03]" src="assets/media/work-humanoid.jpg" alt="Humanoid torso in its clear development shell, showing actuators and wiring" loading="lazy">
         </a>
-        <div class="work-card__body flex h-[220px] flex-col gap-5 p-10 [&>*]:shrink-0">
+        <div class="work-card__body flex min-h-[220px] flex-1 flex-col gap-5 p-10 [&>*]:shrink-0">
           <div class="work-card__meta flex items-center justify-between gap-6 font-display text-sm uppercase leading-4"><span>Humanoid Robotics</span><span>2025</span></div>
           <h3 class="work-card__title min-h-8 font-display text-[26px] font-medium uppercase leading-8 tracking-[-0.005em]"><a class="transition-colors duration-300 ease-crox hover:text-brand" href="case-study-humanoid.html">Humanoid Torso Platform</a></h3>
-          <p class="work-card__summary h-9 max-w-[440px] overflow-clip text-sm font-light leading-[18px] tracking-[0.14px]">A modular humanoid torso with 14 joints that a lab team can open, service and reconfigure in an afternoon.</p>
+          <p class="work-card__summary line-clamp-2 max-w-[440px] text-sm font-light leading-[18px] tracking-[0.14px]">A modular humanoid torso with 14 joints that a lab team can open, service and reconfigure in an afternoon.</p>
         </div>
         <div class="work-card__foot flex h-14 items-center justify-between gap-6 border-t border-hair-soft px-10 py-5">
           <a class="inline-flex items-center gap-2 font-display text-sm uppercase leading-4" href="case-study-humanoid.html">View case study <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-[5px]" aria-hidden="true">→</span></a>
@@ -217,10 +218,10 @@
          <a class="work-card__media relative block aspect-[714/476] overflow-hidden bg-[#0b0c0d] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-crox group-hover:after:scale-x-100" href="case-study-assembly.html" aria-label="Twelve-Cell Robotic Assembly Line case study">
           <img class="h-full w-full object-cover transition-[transform,filter] duration-1000 ease-crox group-hover:scale-[1.035] group-hover:contrast-[1.03]" src="assets/media/work-assembly.jpg" alt="Engineers at the line control station next to a robot cell" loading="lazy">
         </a>
-        <div class="work-card__body flex h-[220px] flex-col gap-5 p-10 [&>*]:shrink-0">
+        <div class="work-card__body flex min-h-[220px] flex-1 flex-col gap-5 p-10 [&>*]:shrink-0">
           <div class="work-card__meta flex items-center justify-between gap-6 font-display text-sm uppercase leading-4"><span>Industrial Automation</span><span>2025</span></div>
           <h3 class="work-card__title min-h-8 font-display text-[26px] font-medium uppercase leading-8 tracking-[-0.005em]"><a class="transition-colors duration-300 ease-crox hover:text-brand" href="case-study-assembly.html">Twelve-Cell Robotic Assembly Line</a></h3>
-          <p class="work-card__summary h-9 max-w-[440px] overflow-clip text-sm font-light leading-[18px] tracking-[0.14px]">Controls and safety for a twelve-cell line building electric van battery trays, commissioned in six weeks.</p>
+          <p class="work-card__summary line-clamp-2 max-w-[440px] text-sm font-light leading-[18px] tracking-[0.14px]">Controls and safety for a twelve-cell line building electric van battery trays, commissioned in six weeks.</p>
         </div>
         <div class="work-card__foot flex h-14 items-center justify-between gap-6 border-t border-hair-soft px-10 py-5">
           <a class="inline-flex items-center gap-2 font-display text-sm uppercase leading-4" href="case-study-assembly.html">View case study <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-[5px]" aria-hidden="true">→</span></a>
@@ -231,10 +232,10 @@
          <a class="work-card__media relative block aspect-[714/476] overflow-hidden bg-[#0b0c0d] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-crox group-hover:after:scale-x-100" href="case-study-motor-controller.html" aria-label="Ruggedised Motor Controller case study">
           <img class="h-full w-full object-cover transition-[transform,filter] duration-1000 ease-crox group-hover:scale-[1.035] group-hover:contrast-[1.03]" src="assets/media/work-controller.jpg" alt="Motor controller with finned heatsink on the load bench" loading="lazy">
         </a>
-        <div class="work-card__body flex h-[220px] flex-col gap-5 p-10 [&>*]:shrink-0">
+        <div class="work-card__body flex min-h-[220px] flex-1 flex-col gap-5 p-10 [&>*]:shrink-0">
           <div class="work-card__meta flex items-center justify-between gap-6 font-display text-sm uppercase leading-4"><span>Power Electronics</span><span>2024</span></div>
           <h3 class="work-card__title min-h-8 font-display text-[26px] font-medium uppercase leading-8 tracking-[-0.005em]"><a class="transition-colors duration-300 ease-crox hover:text-brand" href="case-study-motor-controller.html">Ruggedised Motor Controller</a></h3>
-          <p class="work-card__summary h-9 max-w-[440px] overflow-clip text-sm font-light leading-[18px] tracking-[0.14px]">A sealed motor controller for remote pumping stations that survives heat, vibration, and dust for years without a service visit.</p>
+          <p class="work-card__summary line-clamp-2 max-w-[440px] text-sm font-light leading-[18px] tracking-[0.14px]">A sealed motor controller for remote pumping stations that survives heat, vibration, and dust for years without a service visit.</p>
         </div>
         <div class="work-card__foot flex h-14 items-center justify-between gap-6 border-t border-hair-soft px-10 py-5">
           <a class="inline-flex items-center gap-2 font-display text-sm uppercase leading-4" href="case-study-motor-controller.html">View case study <span class="arrow font-body transition-transform duration-300 ease-crox group-hover:translate-x-[5px]" aria-hidden="true">→</span></a>
