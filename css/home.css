@@ -760,6 +760,18 @@ body:has(.nav-toggle:checked) {
 
 /* ============================================================ SERVICES == */
 
+/* The tab radios are visually hidden (.sr-only) but still focusable.
+   Clicking a label focuses its radio, and Chrome then scrolls that radio
+   into view. Left in place, they sit at the top of the section, so the page
+   jumped up. Pinning them to the viewport means they are always "in view"
+   and nothing scrolls. Safari doesn't focus radios on click, so it never
+   showed the jump. */
+.services__radio {
+  position: fixed !important;
+  top: 50%;
+  left: 0;
+}
+
 .services {
   position: relative;
   background: var(--ink);
@@ -1703,12 +1715,21 @@ body:has(.nav-toggle:checked) {
   color: var(--bg);
 }
 
+/* Prove is the last step and also holds the "See the full process" button
+   under its card. Nothing comes after it to stack, so it scrolls normally
+   (not sticky) and grows to fit the card plus the button. */
+.process__step:nth-of-type(3) {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 100svh;
+  align-content: center;
+  gap: 40px;
+}
+
 .process__more {
-  display: grid;
-  place-items: center;
-  min-height: 136px;
-  padding: 40px;
-  background: var(--bg);
+  display: flex;
+  justify-content: center;
 }
 
 /* ================================================================ BLOG == */
@@ -2691,9 +2712,9 @@ body:has(.nav-toggle:checked) {
     height: 48px;
   }
 
-  .process__more {
-    min-height: 110px;
-    padding: 24px;
+  .process__step:nth-of-type(3) {
+    min-height: 0;
+    gap: 24px;
   }
 
   .process__more .btn {
